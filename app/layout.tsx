@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter_Tight } from "next/font/google";
-import "./globals.css";
+import "@/styles/globals.css";
 
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",
