@@ -3,6 +3,7 @@ import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  allowedDevOrigins: ["10.0.1.*"],
   cacheComponents: true,
   partialPrefetching: true,
   pageExtensions: ['mdx', 'ts', 'tsx'],
