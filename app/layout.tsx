@@ -12,6 +12,9 @@ const interTight = Inter_Tight({
 
 export const metadata: Metadata = {
   description: "Under construction",
+  robots: {
+    index: false,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
