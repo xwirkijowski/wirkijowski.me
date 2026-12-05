@@ -2,7 +2,26 @@
 @import "./tokens.css";
 @import "./theme.css";
 
+@layer base {
+  *,
+  ::before,
+  ::after,
+  ::backdrop,
+  ::file-selector-button {
+    @apply border-border;
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+.decorator {
+  @apply select-none pointer-events-none;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-foreground);
 }

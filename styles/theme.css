@@ -1,4 +1,6 @@
 @theme inline {
+  --color-border: var(--border);
+
   --color-primary: var(--primary);
   --color-primary-50: var(--primary-50);
   --color-primary-100: var(--primary-100);
@@ -29,4 +31,5 @@
   --color-foreground: var(--foreground);
 
   --font-sans: var(--font-inter-tight);
+  --font-mono: monospace
 }
