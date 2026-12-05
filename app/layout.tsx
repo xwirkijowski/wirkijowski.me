@@ -1,3 +1,5 @@
+import { Footer } from "@/components/footer";
+import { Header } from "@/components/header";
 import type { Metadata } from "next";
 import { Inter_Tight } from "next/font/google";
 import "@/styles/globals.css";
@@ -19,11 +21,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${interTight.variable} font-sans h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full p-4 flex flex-col font-mono">
         <ThemeProvider storageKey={"wxme_theme"}>
-          <div>
-            {children}
-          </div>
+          <Header />
+          {children}
+          <Footer />
         </ThemeProvider>
       </body>
     </html>
