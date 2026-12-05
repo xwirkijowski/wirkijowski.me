@@ -73,7 +73,7 @@ const FOOTER_DATA = {
       ]
     },
   ],
-  fact: "The Death&#39;s-head hawkmoth can product a sharp squeak when alarmed by forcing air through their proboscis. Adults use that short sturdy proboscis to pierce honeycomb and feed on honey, sneaking past guard bees using chemical mimicry."
+  fact: "The Death's-head hawkmoth can product a sharp squeak when alarmed by forcing air through their proboscis. Adults use that short sturdy proboscis to pierce honeycomb and feed on honey, sneaking past guard bees using chemical mimicry."
 } satisfies {
   columns: {
     label?: string
