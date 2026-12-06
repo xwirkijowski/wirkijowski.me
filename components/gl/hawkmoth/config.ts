@@ -9,7 +9,6 @@ export type Look = {
 };
 
 export const MODEL_URL = "/hawkmoth.glb";
-export const DRACO_PATH = "/libs/draco/";
 
 const RAMP = ASCII_CHARACTERS_EXPANDED;
 

@@ -1,11 +1,15 @@
 "use client";
 
-import { ScreenQuad, useFBO, useGLTF } from "@react-three/drei";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { ScreenQuad, useFBO } from "@react-three/drei";
+import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { HalfFloatType, MathUtils } from "three";
-import { CONFIG, DRACO_PATH, MODEL_URL } from "./config";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { CONFIG, MODEL_URL } from "./config";
 import { HawkmothRig } from "./rig";
+
+const draco = new DRACOLoader();
 
 type SceneProps = { end: RefObject<HTMLElement | null>; onReady: () => void };
 
@@ -15,7 +19,7 @@ function readProgress(end: HTMLElement | null) {
 }
 
 function Hawkmoth({ end, onReady }: SceneProps) {
-  const gltf = useGLTF(MODEL_URL, DRACO_PATH);
+  const gltf = useLoader(GLTFLoader, MODEL_URL, (loader) => loader.setDRACOLoader(draco));
   const rig = useMemo(() => new HawkmothRig(gltf), [gltf]);
   const { width, height } = useThree((state) => state.size);
   const options = { type: HalfFloatType, stencilBuffer: false };
