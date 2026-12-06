@@ -1,5 +1,6 @@
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import clsx from "clsx";
 import type { Metadata } from "next";
 import { Inter_Tight } from "next/font/google";
 import "@/styles/globals.css";
@@ -17,6 +18,15 @@ export const metadata: Metadata = {
   },
 };
 
+const OVERLAY_CLASS = "z-99 h-16 fixed left-0 right-0 from-background to-transparent bg-linear-to-b backdrop-blur-[2px] decorator mask-[linear-gradient(transparent,#000_0_40%,transparent)]";
+
+const Overlay = () => (
+  <>
+    <div className={clsx(OVERLAY_CLASS, "top-0")}></div>
+    <div className={clsx(OVERLAY_CLASS, "bottom-0 -scale-y-100")}></div>
+  </>
+)
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -24,9 +34,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${interTight.variable} font-sans h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full p-4 flex flex-col font-mono">
+      <body className="min-h-full flex flex-col font-mono">
         <ThemeProvider storageKey={"wxme_theme"}>
           <Header />
+          <Overlay />
           {children}
           <Footer />
         </ThemeProvider>

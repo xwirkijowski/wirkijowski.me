@@ -90,7 +90,7 @@ const FOOTER_DATA = {
 
 export const Footer = () => {
   return (
-    <footer className="flex flex-col">
+    <footer className="p-4 pb-16 flex flex-col text-sm">
       <div className={"grid xs:grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 border border-r-0"}>
         {FOOTER_DATA.columns.map((col, i) => (
           <FooterColumn key={`col-${i}`} className={col.contents.length === 0 ? "not-lg:hidden" : undefined}>
@@ -110,7 +110,7 @@ export const Footer = () => {
         <span className={"uppercase text-foreground/50"}>Did you know?</span>
         <p>{FOOTER_DATA.fact}</p>
       </div>
-      <div className={"flex flex-row gap-4 pt-4 justify-between text-foreground/50"}>
+      <div className={"flex flex-row gap-4 pt-4 justify-between text-xs text-foreground/50"}>
         <p><Copyright /></p>
         <span className={"decorator not-md:hidden"}>+</span>
         <p className={"text-center not-sm:hidden"}>Made in Wrocław</p>
