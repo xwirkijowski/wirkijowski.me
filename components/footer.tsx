@@ -24,10 +24,10 @@ const FooterCellButton = ({children, href, disabled, ...props}: LinkProps & { ch
   </Link>
 )
 
-const FooterCellAnchor = ({children, ...props}: AnchorHTMLAttributes<HTMLAnchorElement>) => (
+const FooterCellAnchor = ({children, icon, ...props}: AnchorHTMLAttributes<HTMLAnchorElement> & {icon?: string}) => (
   <a {...props} className={clsx(CELL_CLASS, BUTTON_CLASS)}>
     {children}
-    <span className={"ml-auto decorator"}>↗</span>
+    {icon ? <i className={`ml-auto decorator hn hn-${icon}`}></i> : <span className={"ml-auto decorator"}>↗</span>}
   </a>
 )
 
@@ -68,8 +68,9 @@ const FOOTER_DATA = {
     {
       label: "Connect",
       contents: [
-        { label: "LinkedIn", href: "https://www.linkedin.com/in/wirkijowski/" },
-        { label: "GitHub", href: "https://github.com/xwirkijowski/" },
+        { label: "LinkedIn", href: "https://www.linkedin.com/in/wirkijowski/", icon: "linkedin" },
+        { label: "GitHub", href: "https://github.com/xwirkijowski/", icon: "github" },
+        { label: "BlueSky", href: "https://bsky.app/profile/wirkijowski.bsky.social", icon: "bluesky" },
       ]
     },
   ],
@@ -81,6 +82,7 @@ const FOOTER_DATA = {
       label: string
       href: string
       disabled?: boolean
+      icon?: string
     }[]
   }[],
   fact: string
