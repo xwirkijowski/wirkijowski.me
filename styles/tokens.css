@@ -3,6 +3,9 @@
   --foreground: #000000;
   --border: #aaaaaa;
 
+  --font-size-display: clamp(3.5em, 12vw, 128px);
+  --font-size-lead: clamp(1.25rem, 3vw + 0.5rem, 2.25rem);
+
   --primary: #C61B3B;
   --primary-50: #fef2f2;
   --primary-100: #fee5e5;

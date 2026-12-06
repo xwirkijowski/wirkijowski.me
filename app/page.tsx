@@ -8,9 +8,11 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <div className="flex flex-col">
-      <div>
-        <h1 className={"text-2xl"}>Sebastian Wirkijowski</h1>
-        <p>Software Engineering Consultant</p>
+     <div className={"p-4 pb-16 h-screen flex flex-col items-start justify-end"}>
+        <div className={"max-w-7xl flex flex-col gap-8 w-full mx-auto"}>
+          <h1 className={"text-display text-primary font-bold uppercase"}>Sebastian <br/>Wirkijowski</h1>
+          <p className={"text-lead"}>Software Engineering Consultant</p>
+        </div>
       </div>
       <HawkmothScene>
         <p>Under construction...</p>
