@@ -4,6 +4,8 @@
 
 @import '@hackernoon/pixel-icon-library/fonts/iconfont.css';
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @layer base {
   *,
   ::before,
