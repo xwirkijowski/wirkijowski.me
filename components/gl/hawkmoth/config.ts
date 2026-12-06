@@ -1,4 +1,6 @@
-import { ASCII_CHARACTERS_EXPANDED } from "@/components/gl/shared";
+import {
+  ASCII_CHARACTERS_MOTH,
+} from "@/components/gl/shared";
 
 export type Look = {
   tint: [number, number, number];
@@ -10,7 +12,7 @@ export type Look = {
 
 export const MODEL_URL = "/hawkmoth.glb";
 
-const RAMP = ASCII_CHARACTERS_EXPANDED;
+const RAMP = ASCII_CHARACTERS_MOTH;
 
 export const CONFIG = {
   breakpoint: 800,

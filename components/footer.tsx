@@ -1,5 +1,6 @@
 import { Copyright } from "@/components/copyright";
 import { GlyphScene } from "@/components/gl/ascii-glyph";
+import { MintFieldScene } from "@/components/gl/mint-field/mint-field-scene";
 import clsx from "clsx";
 import Link, { LinkProps } from "next/link";
 import {
@@ -91,6 +92,9 @@ const FOOTER_DATA = {
 export const Footer = () => {
   return (
     <footer className="p-4 pb-16 flex flex-col text-sm">
+      <div className="border border-b-0 overflow-clip">
+        <MintFieldScene />
+      </div>
       <div className={"grid xs:grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 border border-r-0"}>
         {FOOTER_DATA.columns.map((col, i) => (
           <FooterColumn key={`col-${i}`} className={col.contents.length === 0 ? "not-lg:hidden" : undefined}>

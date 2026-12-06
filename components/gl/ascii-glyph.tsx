@@ -1,14 +1,7 @@
 "use client";
 
-import { ASCII_CHARACTERS } from "@/components/gl/shared";
-import {
-  Canvas,
-  useFrame,
-} from "@react-three/fiber";
-import {
-  ASCII,
-  EffectComposer,
-} from "@react-three/postprocessing";
+import { AsciiCanvas } from "@/components/gl/ascii-canvas";
+import { useFrame } from "@react-three/fiber";
 import React, {
   Suspense,
   useRef,
@@ -58,30 +51,18 @@ useGLTF.preload('/glyph.gltf')
 
 export const GlyphScene = () => {
   return (
-    <div className={"h-64 w-128 invert dark:invert-0 dark:mix-blend-screen"}>
-      <Canvas
-        linear
-        flat
-        dpr={1}
-        camera={{
-          fov: 27,
-          position: [0,0,17.5],
-        }}
-      >
-        <EffectComposer>
-          <ASCII
-            font={"monospace"}
-            cellSize={8}
-            characters={ASCII_CHARACTERS}
-            fontSize={72}
-          />
-        </EffectComposer>
-        <Suspense fallback={null}>
-          <Glyph />
-        </Suspense>
-        <ambientLight intensity={1.4} />
-        <directionalLight position={[0, 3, 2]} intensity={2} />
-      </Canvas>
-    </div>
+    <AsciiCanvas
+      className={"h-64 w-128"}
+      camera={{
+        fov: 27,
+        position: [0,0,17.5],
+      }}
+    >
+      <Suspense fallback={null}>
+        <Glyph />
+      </Suspense>
+      <ambientLight intensity={1.4} />
+      <directionalLight position={[0, 3, 2]} intensity={2} />
+    </AsciiCanvas>
   )
 }
