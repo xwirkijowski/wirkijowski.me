@@ -72,6 +72,8 @@ const FOOTER_DATA = {
         { label: "LinkedIn", href: "https://www.linkedin.com/in/wirkijowski/", icon: "linkedin" },
         { label: "GitHub", href: "https://github.com/xwirkijowski/", icon: "github" },
         { label: "BlueSky", href: "https://bsky.app/profile/wirkijowski.bsky.social", icon: "bluesky" },
+        { label: "Twitter / X", href: "https://x.com/xwirkijowski", icon: "x" },
+        // { label: "Instagram", href: "#", icon: "instagram" },
       ]
     },
   ],
@@ -92,7 +94,7 @@ const FOOTER_DATA = {
 export const Footer = () => {
   return (
     <footer className="p-4 pb-16 flex flex-col text-sm">
-      <div className="border border-b-0 overflow-clip">
+      <div className="border border-b-0 overflow-clip bg-background">
         <MintFieldScene />
       </div>
       <div className={"grid xs:grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 border border-r-0"}>
