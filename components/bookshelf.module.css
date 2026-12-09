@@ -1,6 +1,7 @@
 .slot {
   height: var(--height);
   width: var(--thickness);
+  min-width: 0;
   -webkit-perspective: 1500px;
   perspective: 1500px;
   -webkit-perspective-origin: left bottom;

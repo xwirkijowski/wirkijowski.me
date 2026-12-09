@@ -77,19 +77,21 @@ export function Bookshelf() {
   const sortingMode = SORTING_MODES[sortingModeIndex];
 
   return (
-    <div className={"flex flex-row"}>
-      <div className={"flex flex-1 flex-row justify-center items-end gap-1"}>
-        {[...BOOKS].sort(sortingMode.fn).map((book) => (
-          <Book
-            normalization={normalize ? normalizeFactor : undefined}
-            key={book.id}
-            book={book}
-            open={active?.id === book.id}
-            onToggle={(value) => setActive((previousValue) => value?.id !== previousValue?.id ? value : null)}
-          />
-        ))}
+    <div className={"flex flex-row border"}>
+      <div className={"flex-1 min-w-0 overflow-x-auto overscroll-x-contain scrollbar-none py-4"}>
+        <div className={"flex flex-1 flex-row w-max mx-auto items-end gap-1"}>
+          {[...BOOKS].sort(sortingMode.fn).map((book) => (
+            <Book
+              normalization={normalize ? normalizeFactor : undefined}
+              key={book.id}
+              book={book}
+              open={active?.id === book.id}
+              onToggle={(value) => setActive((previousValue) => value?.id !== previousValue?.id ? value : null)}
+            />
+          ))}
+        </div>
       </div>
-      <div className={"border w-64"}>
+      <div className={"shrink-0 border-l w-64"}>
         <div className={"flex flex-col gap-1 items-start p-1"}>
           <span className={"text-foreground/50 text-sm uppercase"}>Settings</span>
           <button onClick={() => setNormalize(v => !v)}>Control Normalization</button>
