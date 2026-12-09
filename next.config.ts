@@ -12,6 +12,12 @@ const nextConfig: NextConfig = {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
       },
+      "*.mp3": {
+        type: "asset",
+      },
+      "*.wav": {
+        type: "asset",
+      },
     },
   },
 };
