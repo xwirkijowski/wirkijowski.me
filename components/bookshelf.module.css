@@ -1,0 +1,76 @@
+.slot {
+  height: var(--height);
+  width: var(--thickness);
+  -webkit-perspective: 1500px;
+  perspective: 1500px;
+  -webkit-perspective-origin: left bottom;
+  perspective-origin: left bottom;
+  transition: width 0.2s;
+}
+
+.slot[data-open="true"] {
+  width: var(--width);
+
+  .book {
+    transform: translateZ(calc(var(--thickness) * -1)) rotateY(-90deg);
+  }
+}
+
+.slot:not([data-open="true"]) {
+  .book:hover {
+    translate: 0 -8px;
+  }
+}
+
+.book {
+  transform-style: preserve-3d;
+  transform-origin: left;
+  transition: transform 0.2s, translate 0.2s;
+  cursor: pointer;
+  transform: translateZ(0) rotateY(0deg);
+}
+
+.spine,
+.cover {
+  height: var(--height);
+  position: absolute;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background-color: var(--cover-color);
+}
+
+.spine {
+  display: flex;
+  width: var(--thickness);
+  align-items: center;
+  justify-content: center;
+  overflow: clip;
+  padding: 8px 0;
+  -webkit-transform-origin: left;
+  transform-origin: left;
+  transition: width 0.2s;
+}
+
+.spineText {
+  color: var(--text-color);
+  font-size: 10px;
+  text-align: center;
+  -webkit-writing-mode: vertical-rl;
+  writing-mode: vertical-rl;
+  letter-spacing: normal;
+  line-height: 1;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.cover {
+  width: var(--width);
+  left: var(--thickness);
+  transform: rotateY(90deg);
+  -webkit-transform-origin: left;
+  transform-origin: left;
+  transition: width 0.2s;
+  background-image: var(--cover-image);
+  background-position: center center;
+  background-size: cover;
+}
