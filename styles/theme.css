@@ -36,5 +36,5 @@
   --text-lead: var(--font-size-lead);
 
   --font-sans: var(--font-inter-tight);
-  --font-mono: monospace
+  --font-mono: var(--font-geist-mono), monospace;
 }
