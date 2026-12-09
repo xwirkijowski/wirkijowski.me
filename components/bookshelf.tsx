@@ -6,6 +6,7 @@ import {
 } from "@/data/books";
 import clsx from "clsx";
 import {
+  type CSSProperties,
   useState,
 } from "react";
 
@@ -46,7 +47,7 @@ function Book ({ book, open, onToggle, normalization = NORMALIZATION_FACTOR }: {
       "--cover-image": book.cover.image ? `url(${book.cover.image.src})` : undefined,
       "--cover-color": book.cover.background,
       "--text-color": book.cover.color || '#000000',
-    }} className={styles.slot} data-open={open}>
+    } as CSSProperties} className={styles.slot} data-open={open}>
       <div className={styles.book} onClick={() => onToggle(book)}>
         <div className={styles.spine}>
           <span className={clsx(styles.spineText, "font-sans")}>{book.title}</span>
