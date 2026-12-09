@@ -2,10 +2,11 @@
 
 import { ScreenQuad, useFBO } from "@react-three/drei";
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
-import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { Suspense, use, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { HalfFloatType, MathUtils } from "three";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { loadMonoFont } from "@/components/gl/shared";
 import { CONFIG, MODEL_URL } from "./config";
 import { HawkmothRig } from "./rig";
 
@@ -20,7 +21,8 @@ function readProgress(end: HTMLElement | null) {
 
 function Hawkmoth({ end, onReady }: SceneProps) {
   const gltf = useLoader(GLTFLoader, MODEL_URL, (loader) => loader.setDRACOLoader(draco));
-  const rig = useMemo(() => new HawkmothRig(gltf), [gltf]);
+  const font = use(loadMonoFont());
+  const rig = useMemo(() => new HawkmothRig(gltf, font), [gltf, font]);
   const { width, height } = useThree((state) => state.size);
   const options = { type: HalfFloatType, stencilBuffer: false };
   const sceneTarget = useFBO(width, height, options);

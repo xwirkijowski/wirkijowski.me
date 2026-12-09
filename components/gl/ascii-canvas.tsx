@@ -2,6 +2,7 @@
 
 import {
   ASCII_CHARACTERS_GLYPH,
+  loadMonoFont,
 } from "@/components/gl/shared";
 import { Canvas, type CanvasProps } from "@react-three/fiber";
 import { ASCII, EffectComposer } from "@react-three/postprocessing";
@@ -14,7 +15,7 @@ type AsciiSettings = {
   fontSize: number;
 };
 
-type AsciiCanvasProps = Pick<CanvasProps, "camera" | "children" | "className" | "dpr"> & {
+export type AsciiCanvasProps =Pick<CanvasProps, "camera" | "children" | "className" | "dpr" | "orthographic"> & {
   ascii?: Partial<AsciiSettings>;
 };
 
@@ -24,9 +25,14 @@ const DEFAULT_ASCII: AsciiSettings = {
   fontSize: 72,
 };
 
-export const AsciiCanvas = ({ ascii, camera, children, className, dpr = 1 }: AsciiCanvasProps) => {
+export const AsciiCanvas = ({ ascii, camera, children, className, dpr = 1, orthographic }: AsciiCanvasProps) => {
   const container = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  const [font, setFont] = useState<string>();
+
+  useEffect(() => {
+    loadMonoFont().then(setFont);
+  }, []);
 
   useEffect(() => {
     if (!container.current) return;
@@ -41,12 +47,14 @@ export const AsciiCanvas = ({ ascii, camera, children, className, dpr = 1 }: Asc
       aria-hidden
       className={clsx("invert dark:invert-0 dark:mix-blend-screen", className)}
     >
-      <Canvas linear flat dpr={dpr} camera={camera} frameloop={visible ? "always" : "never"}>
-        <EffectComposer>
-          <ASCII font={"monospace"} {...DEFAULT_ASCII} {...ascii} />
-        </EffectComposer>
-        {children}
-      </Canvas>
+      {font && (
+        <Canvas linear flat dpr={dpr} orthographic={orthographic} camera={camera} frameloop={visible ? "always" : "never"}>
+          <EffectComposer>
+            <ASCII font={font} {...DEFAULT_ASCII} {...ascii} />
+          </EffectComposer>
+          {children}
+        </Canvas>
+      )}
     </div>
   );
 };

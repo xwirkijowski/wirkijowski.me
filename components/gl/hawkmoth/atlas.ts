@@ -1,11 +1,11 @@
 import { CanvasTexture, NearestFilter, RepeatWrapping } from "three";
 import { CONFIG } from "./config";
 
-export function createAtlas(weight: string) {
+export function createAtlas(weight: string, font: string) {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 1024;
   const ctx = canvas.getContext("2d")!;
-  ctx.font = `${weight} ${CONFIG.ascii.fontSize}px monospace`;
+  ctx.font = `${weight} ${CONFIG.ascii.fontSize}px ${font}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = "white";

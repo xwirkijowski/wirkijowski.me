@@ -9,10 +9,7 @@ export function HawkmothScene({ children }: { children?: ReactNode }) {
   return (
     <>
       <HawkmothStage end={end} />
-      <section className="h-dvh" />
-      <section className="h-[170vh]" />
-      {children}
-      <section ref={end} className="h-dvh" />
+      <section ref={end} className="h-vh" />
     </>
   );
 }

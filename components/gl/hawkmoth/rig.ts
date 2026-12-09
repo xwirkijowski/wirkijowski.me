@@ -1,5 +1,5 @@
 import {
-  AnimationMixer, Color, DoubleSide, Group, MathUtils, Matrix4, Mesh, Object3D, PerspectiveCamera,
+  AnimationMixer, CanvasTexture, Color, DoubleSide, Group, MathUtils, Matrix4, Mesh, Object3D, PerspectiveCamera,
   Scene, ShaderMaterial, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget,
 } from "three";
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
@@ -44,10 +44,7 @@ export class HawkmothRig {
   private rise = new Group();
   private sway = new Group();
   private trail = new Trail();
-  private atlas = {
-    dark: createAtlas(CONFIG.ascii.ink.dark.weight),
-    light: createAtlas(CONFIG.ascii.ink.light.weight),
-  };
+  private atlas: Record<"dark" | "light", CanvasTexture>;
   private reveal = { value: 0 };
   private materials: { look: Look; material: ShaderMaterial }[] = [];
   private mixer: AnimationMixer;
@@ -58,7 +55,11 @@ export class HawkmothRig {
   private flapPhase = 0;
   private swayPhase = 0;
 
-  constructor(gltf: Pick<GLTF, "scene" | "animations">) {
+  constructor(gltf: Pick<GLTF, "scene" | "animations">, font: string) {
+    this.atlas = {
+      dark: createAtlas(CONFIG.ascii.ink.dark.weight, font),
+      light: createAtlas(CONFIG.ascii.ink.light.weight, font),
+    };
     const model = gltf.scene.clone(true);
     const find = (name: string) => {
       const object = model.getObjectByName(name);
