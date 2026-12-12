@@ -10,7 +10,12 @@ import {
   useState,
 } from "react";
 
+import bookSelectSound from "@/assets/sound-effects/book-select.mp3";
+import bookCloseSound from "@/assets/sound-effects/book-close.mp3";
+import bookHoverSound from "@/assets/sound-effects/ui-hover.mp3";
+
 import styles from "./bookshelf.module.css";
+import { useSound } from "@/hooks/use-sound";
 
 type TSortingMode = {
   label: string;
@@ -31,10 +36,11 @@ function getSize( { height, width, thickness }: TBook["cover"], normalization: n
   }
 }
 
-function Book ({ book, open, onToggle, normalization = NORMALIZATION_FACTOR }: {
+function Book ({ book, open, onToggle, onHover, normalization = NORMALIZATION_FACTOR }: {
   book: TBook,
   open: boolean,
   onToggle: (v: TBook) => void,
+  onHover?: () => void,
   normalization?: number
 }) {
   const { height, width, thickness } = getSize(book.cover, normalization);
@@ -48,7 +54,13 @@ function Book ({ book, open, onToggle, normalization = NORMALIZATION_FACTOR }: {
       "--cover-color": book.cover.background,
       "--text-color": book.cover.color || '#000000',
     } as CSSProperties} className={styles.slot} data-open={open}>
-      <div className={styles.book} onClick={() => onToggle(book)}>
+      <div
+        className={styles.book}
+        onClick={() => onToggle(book)}
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") onHover?.();
+        }}
+      >
         <div className={styles.spine}>
           <span className={clsx(styles.spineText, "font-sans")}>{book.title}</span>
         </div>
@@ -69,8 +81,12 @@ const SORTING_MODES: TSortingMode[] = [
 ];
 
 export function Bookshelf() {
-  const [active, setActive] = useState<TBook|null>(null);
+  const [active, setActive] = useState<TBook|null>(BOOKS[1]);
 
+  const selectSound = useSound(bookSelectSound);
+  const closeSound = useSound(bookCloseSound);
+  const hoverSound = useSound(bookHoverSound);
+  
   const [normalize, setNormalize] = useState<boolean>(false);
   const [normalizeFactor, setNormalizeFactor] = useState<number>(NORMALIZATION_FACTOR);
 
@@ -87,7 +103,18 @@ export function Bookshelf() {
               key={book.id}
               book={book}
               open={active?.id === book.id}
-              onToggle={(value) => setActive((previousValue) => value?.id !== previousValue?.id ? value : null)}
+              onHover={hoverSound}
+              onToggle={(value) => {
+                setActive((previousValue) => {
+                  if (value?.id !== previousValue?.id) {
+                    selectSound();
+                    return value;
+                  } else {
+                    closeSound();
+                    return null;
+                  }
+                })
+              }}
             />
           ))}
         </div>
