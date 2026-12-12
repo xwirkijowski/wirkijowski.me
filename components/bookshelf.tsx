@@ -146,7 +146,7 @@ export function Bookshelf() {
       <div className={"shrink-0 border-l w-64"}>
         <div className={"text-foreground/50 flex uppercase flex-col items-stretch gap-1 p-2"}>
           <div className={"flex w-full flex-row gap-1 text-xs justify-between"}>
-            <span className={"text-sm"}>Scaling</span>
+            <label htmlFor={"book-scaling"} className={"text-sm"}>Scaling</label>
             <button
               className={"disabled:opacity-50 hover:bg-border hover:text-foreground select-none uppercase text-xs border px-1"} 
               disabled={normalizeFactor === NORMALIZATION_FACTOR}
@@ -160,19 +160,20 @@ export function Bookshelf() {
               Reset
             </button>
           </div>
-          <Range min={0} max={1} step={0.1} value={normalizeFactor} onChange={(v) => {hoverSound(); setNormalizeFactor(parseFloat(v.currentTarget.value))}} />
-          <div className={"flex w-full flex-row gap-1 text-xs justify-between"}>
-            <label className={""}>Real size</label>
-            <label className={"text-end"}>Uniform</label>
-          </div>  
+          <Range id={"book-scaling"} aria-describedby={"book-scaling-description"} min={0} max={1} step={0.1} value={normalizeFactor} onChange={(v) => {hoverSound(); setNormalizeFactor(parseFloat(v.currentTarget.value))}} />
+          <p id={"book-scaling-description"} className={"flex w-full flex-row gap-1 text-xs justify-between"}>
+            <span>Real size</span>
+            <span className={"text-end"}>Uniform</span>
+          </p>
         </div>
-        <div className={"flex flex-col items-start border-t p-2 gap-1"}>
-          <span className={"text-foreground/50 text-sm uppercase"}>Sorting</span>
+        <div role={"group"} aria-labelledby={"book-sorting"} className={"flex flex-col items-start border-t p-2 gap-1"}>
+          <span id={"book-sorting"} className={"text-foreground/50 text-sm uppercase"}>Sorting</span>
           {SORTING_MODES.map((mode, index) => (
            <button
              data-sfx
              key={mode.label} 
              disabled={sortingModeIndex === index}
+             aria-pressed={sortingModeIndex === index}
              className={clsx(
                "text-sm flex uppercase border flex-row w-full justify-center px-2 py-1 gap-1 hover:bg-foreground hover:text-background", 
                "disabled:opacity-50 disabled:before:content-['['] disabled:after:content-[']']"
