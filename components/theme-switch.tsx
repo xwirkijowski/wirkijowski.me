@@ -31,17 +31,13 @@ export const ThemeSwitch = () => {
             key={t.value}
             type="button"
             aria-label={`${t.label} theme`}
-            aria-pressed={isActive}
+            disabled={isActive}
+            data-sfx-click-disabled
             onClick={() => {
-              if (isActive) {
-                playClickDisabled();
-              } else {
-                playClick();
-              }
+              playClick()
               setTheme(t.value)
             }}
             className={clsx(
-              !isActive && "cursor-pointer",
               "p-1 border-l flex items-center"
             )}
           >
