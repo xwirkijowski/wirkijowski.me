@@ -11,12 +11,14 @@ const COOLDOWN_MS = 20;
 
 type ListenOptions = {
   cooldownMs?: number;
+  capture?: boolean;
 }
 
 function listen(
-  type: "pointerover" | "click",
+  type: "pointerover" | "pointerdown" | "click",
+  selector: string,
   onMatch: (el: Element) => void,
-  { cooldownMs = 0 }: ListenOptions = {},
+  { cooldownMs = 0, capture = false }: ListenOptions = {},
 ) {
   let lastAt = 0;
 
@@ -24,7 +26,7 @@ function listen(
     const target = event.target;
     if (!(target instanceof Element)) return;
 
-    const el = target.closest("[data-hover-sfx]");
+    const el = target.closest(selector);
     if (!el) return;
     if (el.contains(event.relatedTarget as Node | null)) return;
 
@@ -35,8 +37,8 @@ function listen(
     onMatch(el);
   };
 
-  document.addEventListener(type, handler);
-  return () => document.removeEventListener(type, handler);
+  document.addEventListener(type, handler, { capture });
+  return () => document.removeEventListener(type, handler, { capture });
 }
 
 export function HoverSfx() {
@@ -47,14 +49,29 @@ export function HoverSfx() {
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
-    return listen("pointerover", playHover, { cooldownMs: COOLDOWN_MS});
+    return listen("pointerover", "[data-sfx], [data-sfx-hover]", playHover, { cooldownMs: COOLDOWN_MS});
   }, [playHover]);
 
   useEffect(() => {
-    return listen("click", (el) => {
-      if (el.matches("[aria-disabled='true'], :disabled")) playClickDisabled();
-      else playClick();
-    });
+    const CLICK = "[data-sfx], [data-sfx-click]";
+    const CLICK_DISABLED = "[data-sfx], [data-sfx-click-disabled]";
+
+    const offClick = listen("click", `${CLICK}, ${CLICK_DISABLED}`, (el) => {
+      if (el.matches("[aria-disabled='true']")) {
+        if (el.matches(CLICK_DISABLED)) playClickDisabled();
+      } else if (el.matches(CLICK)) {
+        playClick();
+      }
+    }, { capture: true });
+
+    const offDisabled = listen("pointerdown", CLICK_DISABLED, (el) => {
+      if (el.matches(":disabled")) playClickDisabled();
+    }, { capture: true });
+
+    return () => {
+      offClick();
+      offDisabled();
+    };
   }, [playClick, playClickDisabled]);
 
   return null;
