@@ -19,14 +19,14 @@ const FooterCell = ({className, children}: HTMLAttributes<HTMLDivElement>) => (
 )
 
 const FooterCellButton = ({children, href, disabled, ...props}: LinkProps & { children?: ReactNode, disabled?: boolean }) => (
-  <Link {...props} className={clsx(CELL_CLASS, BUTTON_CLASS)} href={disabled ? "#" : href}>
+  <Link {...props} data-hover-sfx aria-disabled={disabled || undefined} className={clsx(CELL_CLASS, BUTTON_CLASS)} href={disabled ? "#" : href}>
     {children}
     <span className={"ml-auto decorator"}>[soon]</span>
   </Link>
 )
 
 const FooterCellAnchor = ({children, icon, ...props}: AnchorHTMLAttributes<HTMLAnchorElement> & {icon?: string}) => (
-  <a {...props} className={clsx(CELL_CLASS, BUTTON_CLASS)}>
+  <a {...props} data-hover-sfx className={clsx(CELL_CLASS, BUTTON_CLASS)}>
     {children}
     {icon ? <i className={`ml-auto decorator hn hn-${icon}`}></i> : <span className={"ml-auto decorator"}>↗</span>}
   </a>
