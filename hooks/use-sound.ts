@@ -12,7 +12,7 @@ type Options = {
   ignoreMute?: boolean;
 }
 
-export function useSound(src: string, { volume, ignoreMute = false }: Options = {}) {
+export function useSound(src: string, { volume = 0.4, ignoreMute = false }: Options = {}) {
   const { enabled } = useSoundSettings();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const enabledRef = useRef(enabled);
