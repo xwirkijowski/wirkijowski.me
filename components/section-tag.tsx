@@ -6,7 +6,7 @@ type Props = {
 export const SectionTag = ({ index, label }: Props) => (
   <div className={"inline-flex flex-row gap-2 w-fit leading-[1.5] items-center"}>
     <span className={"flex flex-row bg-background border"}>
-      <span className={"w-3 bg-[repeating-linear-gradient(-45deg,var(--color-border)0,var(--color-border)_1px,transparent_1px,transparent_3.5px)]"} />
+      <span className={"w-3 bg-stripes"} />
       {!!index && (
         <span className={"flex px-2 border-l text-foreground/50 tabular-nums"}>{index?.toString().padStart(2, "0")}</span>
       )}

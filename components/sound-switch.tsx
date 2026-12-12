@@ -22,7 +22,7 @@ export const SoundSwitch = () => {
           if (!enabled) playClick();
         }}
         className={clsx(
-          "cursor-pointer transition-opacity",
+          "transition-opacity",
           "p-1 border-l flex items-center"
         )}
       >

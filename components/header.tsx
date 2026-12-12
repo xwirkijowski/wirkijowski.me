@@ -12,7 +12,7 @@ export const Header = () => {
         <nav></nav>
         <div className={"flex"}>
           <SoundSwitch />
-          <span className={"w-3 border-l bg-[repeating-linear-gradient(-45deg,var(--color-border)0,var(--color-border)_1px,transparent_1px,transparent_3.5px)]"} />
+          <span className={"w-3 border-l bg-stripes"} />
           <ThemeSwitch />
         </div>
       </div>

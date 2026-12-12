@@ -72,7 +72,7 @@ export function SectionWidget() {
           type={"button"}
           onClick={() => element.scrollIntoView({ behavior: "smooth", block: "center" })}
           className={clsx(
-            "flex gap-2 text-left uppercase cursor-pointer transition-colors",
+            "flex gap-2 text-left uppercase transition-colors",
             index === active ? "text-foreground" : "text-foreground/50 hover:text-foreground",
           )}
         >
