@@ -16,6 +16,7 @@ import bookHoverSound from "@/assets/sound-effects/ui-hover.mp3";
 
 import styles from "./bookshelf.module.css";
 import { useSound } from "@/hooks/use-sound";
+import { Range } from "@/components/range";
 import Link from "next/link";
 
 type TSortingMode = {
@@ -159,7 +160,7 @@ export function Bookshelf() {
               Reset
             </button>
           </div>
-          <input type={"range"} min={0} max={1} step={0.1} value={normalizeFactor} onChange={(v) => {hoverSound(); setNormalizeFactor(parseFloat(v.currentTarget.value))}} />
+          <Range min={0} max={1} step={0.1} value={normalizeFactor} onChange={(v) => {hoverSound(); setNormalizeFactor(parseFloat(v.currentTarget.value))}} />
           <div className={"flex w-full flex-row gap-1 text-xs justify-between"}>
             <label className={""}>Real size</label>
             <label className={"text-end"}>Uniform</label>
