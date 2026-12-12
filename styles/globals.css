@@ -25,6 +25,10 @@ body {
   color: var(--foreground);
 }
 
+@utility bg-stripes {
+  background-image: repeating-linear-gradient(-45deg, var(--color-border) 0, var(--color-border) 1px, transparent 1px, transparent 3.5px);
+}
+
 .decorator {
   @apply select-none pointer-events-none;
 }
@@ -32,4 +36,17 @@ body {
 ::selection {
   background: var(--color-primary);
   color: var(--color-foreground);
+}
+
+@layer base {
+  a[href],
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  [aria-disabled="true"],
+  button:disabled {
+    cursor: not-allowed;
+  }
 }
