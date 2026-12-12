@@ -95,7 +95,7 @@ export function Bookshelf() {
   const sortingMode = SORTING_MODES[sortingModeIndex];
 
   return (
-    <div className={"flex flex-row border"}>
+    <div className={"flex flex-col sm:flex-row border"}>
       <div className={"flex-1 min-w-0"}>
         <div className={"overflow-x-auto overscroll-x-contain scrollbar-none py-4"}>
           <div className={"flex flex-1 flex-row w-max mx-auto items-end gap-1"}>
@@ -143,7 +143,7 @@ export function Bookshelf() {
           </div>
         )}
       </div>
-      <div className={"shrink-0 border-l w-64"}>
+      <div className={"shrink-0 max-sm:border-t sm:border-l sm:w-64"}>
         <div className={"text-foreground/50 flex uppercase flex-col items-stretch gap-1 p-2"}>
           <div className={"flex w-full flex-row gap-1 text-xs justify-between"}>
             <label htmlFor={"book-scaling"} className={"text-sm"}>Scaling</label>
