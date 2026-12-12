@@ -1,5 +1,7 @@
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { HoverSfx } from "@/components/hover-sfx";
+import { SoundProvider } from "@/lib/sound-context";
 import clsx from "clsx";
 import type { Metadata } from "next";
 import { Geist_Mono, Inter_Tight } from "next/font/google";
@@ -41,10 +43,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col font-mono">
         <ThemeProvider storageKey={"wxme_theme"}>
-          <Header />
-          <Overlay />
-          {children}
-          <Footer />
+          <SoundProvider>
+            <HoverSfx />
+            <Header />
+            <Overlay />
+            {children}
+            <Footer />
+          </SoundProvider>
         </ThemeProvider>
       </body>
     </html>
