@@ -9,6 +9,7 @@ import cover6 from "@/assets/book-covers/6.webp";
 import cover7 from "@/assets/book-covers/7.jpg";
 import cover8 from "@/assets/book-covers/8.jpg";
 import cover9 from "@/assets/book-covers/9.jpg";
+import cover10 from "@/assets/book-covers/10.jpg";
 
 export type TBook = {
   id: number
@@ -132,6 +133,19 @@ export const BOOKS = [
       color: "#e64f43",
       height: 25.7,
       width: 18.2,
+      thickness: 2.3,
+    }
+  }, {
+    id: 10,
+    title: "Accelerate",
+    subtitle: "The Science of Lean Software and DevOps",
+    author: "Gene Kim, Jez Humble & Nicole Forsgren",
+    cover: {
+      background: "#484848",
+      image: cover10,
+      color: "#fff",
+      height: 23.1,
+      width: 15,
       thickness: 2.3,
     }
   },
