@@ -16,6 +16,7 @@ import bookHoverSound from "@/assets/sound-effects/ui-hover.mp3";
 
 import styles from "./bookshelf.module.css";
 import { useSound } from "@/hooks/use-sound";
+import Link from "next/link";
 
 type TSortingMode = {
   label: string;
@@ -87,7 +88,6 @@ export function Bookshelf() {
   const closeSound = useSound(bookCloseSound);
   const hoverSound = useSound(bookHoverSound);
   
-  const [normalize, setNormalize] = useState<boolean>(false);
   const [normalizeFactor, setNormalizeFactor] = useState<number>(NORMALIZATION_FACTOR);
 
   const [sortingModeIndex, setSortingModeIndex] = useState(0);
@@ -95,40 +95,91 @@ export function Bookshelf() {
 
   return (
     <div className={"flex flex-row border"}>
-      <div className={"flex-1 min-w-0 overflow-x-auto overscroll-x-contain scrollbar-none py-4"}>
-        <div className={"flex flex-1 flex-row w-max mx-auto items-end gap-1"}>
-          {[...BOOKS].sort(sortingMode.fn).map((book) => (
-            <Book
-              normalization={normalize ? normalizeFactor : undefined}
-              key={book.id}
-              book={book}
-              open={active?.id === book.id}
-              onHover={hoverSound}
-              onToggle={(value) => {
-                setActive((previousValue) => {
-                  if (value?.id !== previousValue?.id) {
-                    selectSound();
-                    return value;
-                  } else {
-                    closeSound();
-                    return null;
-                  }
-                })
-              }}
-            />
-          ))}
+      <div className={"flex-1 min-w-0"}>
+        <div className={"overflow-x-auto overscroll-x-contain scrollbar-none py-4"}>
+          <div className={"flex flex-1 flex-row w-max mx-auto items-end gap-1"}>
+            {[...BOOKS].sort(sortingMode.fn).map((book) => (
+              <Book
+                normalization={normalizeFactor}
+                key={book.id}
+                book={book}
+                open={active?.id === book.id}
+                onHover={hoverSound}
+                onToggle={(value) => {
+                  setActive((previousValue) => {
+                    if (value?.id !== previousValue?.id) {
+                      selectSound();
+                      return value;
+                    } else {
+                      closeSound();
+                      return null;
+                    }
+                  })
+                }}
+              />
+            ))}
+          </div>
         </div>
+        {!!active && (
+          <div className={"border-t p-2"} style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(2, 1fr)",
+            gridTemplateRows: "repeat(2, auto)",
+          }}>
+            <p>{active?.title}</p>
+            <p className={"text-xs text-foreground/50"}>by {active?.author}</p>
+            <div style={{
+              display: "flex",
+              gridRow: "1 / span 2",
+              gridColumn: "2",
+              alignItems: "center",
+              justifyContent: "end",
+            }}>
+              {/*<Link className={"flex p-2 bg-foreground text-background text-xs"} data-sfx href={"book/"+active.id}>*/}
+              {/*  Check notes →*/}
+              {/*</Link>*/}
+            </div>
+          </div>
+        )}
       </div>
       <div className={"shrink-0 border-l w-64"}>
-        <div className={"flex flex-col gap-1 items-start p-1"}>
-          <span className={"text-foreground/50 text-sm uppercase"}>Settings</span>
-          <button onClick={() => setNormalize(v => !v)}>Control Normalization</button>
-          <input type={"range"} disabled={!normalize} min={0} max={1} step={0.1} value={normalizeFactor} onChange={(v) => setNormalizeFactor(parseFloat(v.currentTarget.value))} />
+        <div className={"text-foreground/50 flex uppercase flex-col items-stretch gap-1 p-2"}>
+          <div className={"flex w-full flex-row gap-1 text-xs justify-between"}>
+            <span className={"text-sm"}>Scaling</span>
+            <button
+              className={"disabled:opacity-50 hover:bg-border hover:text-foreground select-none uppercase text-xs border px-1"} 
+              disabled={normalizeFactor === NORMALIZATION_FACTOR}
+              data-sfx-hover
+              data-sfx-click-disabled
+              onClick={() => {
+                closeSound();
+                setNormalizeFactor(NORMALIZATION_FACTOR);
+              }}
+            >
+              Reset
+            </button>
+          </div>
+          <input type={"range"} min={0} max={1} step={0.1} value={normalizeFactor} onChange={(v) => {hoverSound(); setNormalizeFactor(parseFloat(v.currentTarget.value))}} />
+          <div className={"flex w-full flex-row gap-1 text-xs justify-between"}>
+            <label className={""}>Real size</label>
+            <label className={"text-end"}>Uniform</label>
+          </div>  
         </div>
-        <div className={"flex flex-col items-start border-t p-1 gap-1"}>
+        <div className={"flex flex-col items-start border-t p-2 gap-1"}>
           <span className={"text-foreground/50 text-sm uppercase"}>Sorting</span>
           {SORTING_MODES.map((mode, index) => (
-           <button key={mode.label} className={clsx("cursor-pointer flex flex-row w-full justify-center px-2 gap-1 hover:bg-foreground/20", sortingModeIndex === index && "before:content-['['] after:content-[']']")} onClick={() => setSortingModeIndex(index)}>{mode.label}</button>
+           <button
+             data-sfx
+             key={mode.label} 
+             disabled={sortingModeIndex === index}
+             className={clsx(
+               "text-sm flex uppercase border flex-row w-full justify-center px-2 py-1 gap-1 hover:bg-foreground hover:text-background", 
+               "disabled:opacity-50 disabled:before:content-['['] disabled:after:content-[']']"
+             )} 
+             onClick={() => setSortingModeIndex(index)}
+           >
+             {mode.label}
+           </button>
           ))}
         </div>
       </div>

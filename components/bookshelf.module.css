@@ -13,11 +13,12 @@
   width: var(--width);
 
   .book {
+    translate: 0 -4px;
     transform: translateZ(calc(var(--thickness) * -1)) rotateY(-90deg);
   }
 }
 
-.slot:not([data-open="true"]) {
+.slot {
   .book:hover {
     translate: 0 -8px;
   }
