@@ -11,27 +11,22 @@ const COOLDOWN_MS = 20;
 
 type ListenOptions = {
   cooldownMs?: number;
-  skipRepeat?: boolean;
 }
 
 function listen(
   type: "pointerover" | "click",
   onMatch: (el: Element) => void,
-  { cooldownMs = 0, skipRepeat = true }: ListenOptions = {},
+  { cooldownMs = 0 }: ListenOptions = {},
 ) {
-  let last: Element | null = null;
   let lastAt = 0;
 
-  const handler = (event: Event) => {
+  const handler = (event: MouseEvent) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
 
     const el = target.closest("[data-hover-sfx]");
-    if (skipRepeat) {
-      if (el === last) return;
-      last = el;
-    }
     if (!el) return;
+    if (el.contains(event.relatedTarget as Node | null)) return;
 
     const now = performance.now();
     if (now - lastAt < cooldownMs) return;
