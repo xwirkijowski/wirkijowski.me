@@ -1,5 +1,5 @@
 import {
-  AnimationMixer, CanvasTexture, Color, DoubleSide, Group, MathUtils, Matrix4, Mesh, Object3D, PerspectiveCamera,
+  AnimationMixer, Box3, CanvasTexture, Color, DoubleSide, Group, MathUtils, Matrix4, Mesh, Object3D, PerspectiveCamera,
   Scene, ShaderMaterial, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget,
 } from "three";
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
@@ -41,6 +41,8 @@ export class HawkmothRig {
   readonly ascii: ShaderMaterial;
   private stage = new Scene();
   private camera = new PerspectiveCamera(CONFIG.fov.desktop, 1, 0.1, 1000);
+  private startCamera = new PerspectiveCamera(CONFIG.fov.desktop, 1, 0.1, 1000);
+  private startCenter = new Vector3();
   private rise = new Group();
   private sway = new Group();
   private trail = new Trail();
@@ -102,6 +104,12 @@ export class HawkmothRig {
     anchor.add(this.sway);
     this.rise.add(anchor);
     this.stage.add(this.rise);
+
+    this.stage.updateMatrixWorld(true);
+    const bounds = new Box3().setFromObject(find("Moth")).union(new Box3().setFromObject(find("Body")));
+    bounds.getCenter(this.startCenter);
+    this.startCamera.position.copy(this.follow.position);
+    this.startCamera.lookAt(this.lookAt.position);
 
     this.ascii = new ShaderMaterial({
       vertexShader: quadVertex,
@@ -178,10 +186,9 @@ export class HawkmothRig {
 
     this.camera.fov = desktop ? CONFIG.fov.desktop : CONFIG.fov.mobile;
     this.camera.aspect = width / height;
-    this.camera.updateProjectionMatrix();
     this.camera.position.copy(this.follow.position);
     this.camera.lookAt(this.lookAt.position);
-
+    this.frameHero(desktop, progress, width, height);
 
     this.trail.render(renderer, trail, this.input);
     renderer.setRenderTarget(scene);
@@ -192,6 +199,21 @@ export class HawkmothRig {
     this.ascii.uniforms.tDiffuse.value = scene.texture;
     this.ascii.uniforms.tMouseTrail.value = trail.texture;
     this.ascii.uniforms.uResolution.value.set(width, height);
+  }
+
+  private frameHero(desktop: boolean, progress: number, width: number, height: number) {
+    const { camera, startCamera } = this;
+    startCamera.fov = camera.fov;
+    startCamera.aspect = camera.aspect;
+    startCamera.updateProjectionMatrix();
+    startCamera.updateMatrixWorld();
+    const ndc = this.startCenter.clone().project(startCamera);
+
+    const hold = 1 - MathUtils.smoothstep(progress, 0, CONFIG.hero.releaseAt);
+    const lift = CONFIG.hero.lift[desktop ? "desktop" : "mobile"];
+    const shiftX = -ndc.x * hold;
+    const shiftY = lift * hold;
+    camera.setViewOffset(width, height, (-shiftX * width) / 2, (shiftY * height) / 2, width, height);
   }
 
   private flap(seconds: number, delta: number) {

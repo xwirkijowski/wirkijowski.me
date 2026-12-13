@@ -18,6 +18,7 @@ export const CONFIG = {
   breakpoint: 800,
   fov: { desktop: 11, mobile: 16 },
   rise: 7.5,
+  hero: { lift: { desktop: 0.2, mobile: 0.2 }, releaseAt: 0.5 },
   scrollDamping: 6,
   originalStartView: {
     follow: [-10.169, -0.694, -19.362] as [number, number, number],
