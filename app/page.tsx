@@ -3,6 +3,7 @@ import { HawkmothScene } from "@/components/gl/hawkmoth/hawkmoth-scene";
 import { SectionTag } from "@/components/section-tag";
 import { SectionWidget } from "@/components/section-widget";
 import type { Metadata } from "next";
+import { Products } from "@/app/_components/products";
 import { Hero } from "@/app/_components/hero";
 
 export const metadata: Metadata = {
@@ -29,7 +30,7 @@ export default function Home() {
               <p></p>
             </div>
           </div>
-          <Bookshelf />
+          <Products />
           <SectionTag label={"Personal projects"} />
           <SectionTag label={"My tech stack"} />
           <SectionTag label={"Work life"} />
