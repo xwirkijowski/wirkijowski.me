@@ -1,3 +1,3 @@
 const DATE = new Date();
 
-export const Copyright = () => <>© Sebastian Wirkijowski {DATE.getFullYear()}</>
+export const Copyright = () => <>© {DATE.getFullYear()} Sebastian Wirkijowski</>
