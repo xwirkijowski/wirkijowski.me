@@ -26,7 +26,7 @@ type TSortingMode = {
 
 const SCALING = 10;
 const REFERENCE_H = 24;
-const NORMALIZATION_FACTOR = 0.2;
+const NORMALIZATION_FACTOR = 1;
 
 function getSize( { height, width, thickness }: TBook["cover"], normalization: number ) {
   const h = (REFERENCE_H + (height - REFERENCE_H) * (1 - normalization)) * SCALING;
@@ -95,8 +95,8 @@ export function Bookshelf() {
   const sortingMode = SORTING_MODES[sortingModeIndex];
 
   return (
-    <div className={"flex flex-col sm:flex-row border"}>
-      <div className={"flex-1 min-w-0"}>
+    <div className={"grid grid-cols-12 border"}>
+      <div className={"col-span-12 sm:col-span-9"}>
         <div className={"overflow-x-auto overscroll-x-contain scrollbar-none py-4"}>
           <div className={"flex flex-1 flex-row w-max mx-auto items-end gap-1"}>
             {[...BOOKS].sort(sortingMode.fn).map((book) => (
@@ -143,7 +143,7 @@ export function Bookshelf() {
           </div>
         )}
       </div>
-      <div className={"shrink-0 max-sm:border-t sm:border-l sm:w-64"}>
+      <div className={"max-sm:border-t sm:border-l col-span-12 sm:col-span-3"}>
         <div className={"text-foreground/50 flex uppercase flex-col items-stretch gap-1 p-2"}>
           <div className={"flex w-full flex-row gap-1 text-xs justify-between"}>
             <label htmlFor={"book-scaling"} className={"text-sm"}>Scaling</label>
