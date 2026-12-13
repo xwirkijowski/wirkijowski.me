@@ -1,0 +1,84 @@
+.slot {
+  --transition-time: 0.3s;
+  --spine-x: calc(var(--t) * cos(var(--angle)));
+  --spine-z: calc(var(--t) * sin(var(--angle)));
+  --cover-x: calc(var(--spine-x) + var(--w) * sin(var(--angle)));
+  --cover-z: calc(var(--spine-z) - var(--w) * cos(var(--angle)));
+  height: var(--height);
+  width: calc(
+    max(
+      var(--spine-x) / (1 - var(--spine-z) / var(--p)),
+      var(--cover-x) / (1 - var(--cover-z) / var(--p))
+    ) * 1px
+  );
+  min-width: 0;
+  -webkit-perspective: calc(var(--p) * 1px);
+  perspective: calc(var(--p) * 1px);
+  -webkit-perspective-origin: left bottom;
+  perspective-origin: left bottom;
+  transition: --angle var(--transition-time);
+}
+
+.slot[data-open="true"] {
+  .book {
+    translate: 0 -4px;
+  }
+}
+
+.slot {
+  .book:hover {
+    translate: 0 -8px;
+  }
+}
+
+.book {
+  transform-style: preserve-3d;
+  transform-origin: left;
+  transition: translate var(--transition-time);
+  cursor: pointer;
+  transform: translateZ(0) rotateY(calc(var(--angle) * -1));
+}
+
+.spine,
+.cover {
+  height: var(--height);
+  position: absolute;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background-color: var(--cover-color);
+  transition: width var(--transition-time);
+}
+
+.spine {
+  display: flex;
+  width: var(--thickness);
+  align-items: center;
+  justify-content: center;
+  overflow: clip;
+  padding: 8px 0;
+  -webkit-transform-origin: left;
+  transform-origin: left;
+}
+
+.spineText {
+  color: var(--text-color);
+  font-size: 10px;
+  text-align: center;
+  -webkit-writing-mode: vertical-rl;
+  writing-mode: vertical-rl;
+  letter-spacing: normal;
+  line-height: 1;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.cover {
+  width: var(--width);
+  left: var(--thickness);
+  transform: rotateY(90deg);
+  -webkit-transform-origin: left;
+  transform-origin: left;
+  background-image: var(--cover-image);
+  background-position: center center;
+  background-size: cover;
+}

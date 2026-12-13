@@ -5,12 +5,15 @@ import { SectionWidget } from "@/components/section-widget";
 import type { Metadata } from "next";
 import { Products } from "@/app/_components/products";
 import { Hero } from "@/app/_components/hero";
+import { getBooks } from "@/lib/books";
 
 export const metadata: Metadata = {
   title: "Sebastian Wirkijowski - Software Engineer"
 }
 
-export default function Home() {
+export default async function Home() {
+  const books = await getBooks();
+
   return (
     <>
       <SectionWidget />
@@ -36,6 +39,7 @@ export default function Home() {
           <SectionTag label={"Work life"} />
           <SectionTag label={"Interests"} />
           <SectionTag label={"My Spotify playlist"} />
+          <Bookshelf books={books} />
         </div>
       </main>
 
