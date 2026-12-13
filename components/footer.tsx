@@ -65,7 +65,6 @@ const FOOTER_DATA = {
       ]
     },
     { contents: [] },
-    { contents: [] },
     {
       label: "Connect",
       contents: [
@@ -93,35 +92,37 @@ const FOOTER_DATA = {
 
 export const Footer = () => {
   return (
-    <footer className="p-4 pb-16 flex flex-col text-sm">
-      <div className="border border-b-0 overflow-clip bg-background">
-        <MintFieldScene />
-      </div>
-      <div className={"grid xs:grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 border border-r-0"}>
-        {FOOTER_DATA.columns.map((col, i) => (
-          <FooterColumn key={`col-${i}`} className={col.contents.length === 0 ? "not-lg:hidden" : undefined}>
-            {!!col.label && <FooterCell>{col.label}</FooterCell>}
-            {col.contents.map(({label, href, ...props}) => (
-              href.startsWith("http")
-                ? <FooterCellAnchor key={label} href={href} {...props} target={"_blank"}>{label}</FooterCellAnchor>
-                : <FooterCellButton key={label} href={href} {...props}>{label}</FooterCellButton>
-            ))}
-          </FooterColumn>
-        ))}
-      </div>
-      <div className="flex items-center justify-center border border-t-0 overflow-clip">
-        <GlyphScene />
-      </div>
-      <div className={"flex flex-col gap-2 p-4 border border-t-0"}>
-        <span className={"uppercase text-foreground/50"}>Did you know?</span>
-        <p>{FOOTER_DATA.fact}</p>
-      </div>
-      <div className={"flex flex-row gap-4 pt-4 justify-between text-xs text-foreground/50"}>
-        <p><Copyright /></p>
-        <span className={"decorator not-md:hidden"}>+</span>
-        <p className={"text-center not-sm:hidden"}>Made in Wrocław</p>
-        <span className={"decorator not-md:hidden"}>+</span>
-        <p className={"text-end not-sm:hidden"}>Curiosity for better tomorrow</p>
+    <footer className="p-4 pb-16">
+      <div className={"max-w-6xl mx-auto flex flex-col text-sm"}>
+        <div className="border border-b-0 overflow-clip bg-background">
+          <MintFieldScene />
+        </div>
+        <div className={"grid xs:grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 border border-r-0"}>
+          {FOOTER_DATA.columns.map((col, i) => (
+            <FooterColumn key={`col-${i}`} className={col.contents.length === 0 ? "not-lg:hidden" : undefined}>
+              {!!col.label && <FooterCell>{col.label}</FooterCell>}
+              {col.contents.map(({label, href, ...props}) => (
+                href.startsWith("http")
+                  ? <FooterCellAnchor key={label} href={href} {...props} target={"_blank"}>{label}</FooterCellAnchor>
+                  : <FooterCellButton key={label} href={href} {...props}>{label}</FooterCellButton>
+              ))}
+            </FooterColumn>
+          ))}
+        </div>
+        <div className="flex items-center justify-center border border-t-0 overflow-clip">
+          <GlyphScene />
+        </div>
+        <div className={"flex flex-col gap-2 p-4 border border-t-0"}>
+          <span className={"uppercase text-foreground/50"}>Did you know?</span>
+          <p>{FOOTER_DATA.fact}</p>
+        </div>
+        <div className={"flex flex-row gap-4 pt-4 justify-between text-xs text-foreground/50"}>
+          <p><Copyright /></p>
+          <span className={"decorator not-md:hidden"}>+</span>
+          <p className={"text-center not-sm:hidden"}>Made in Wrocław</p>
+          <span className={"decorator not-md:hidden"}>+</span>
+          <p className={"text-end not-sm:hidden"}>Curiosity for better tomorrow</p>
+        </div>
       </div>
     </footer>
   )
