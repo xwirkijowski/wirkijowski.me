@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import { Products } from "@/app/_components/products";
 import { Hero } from "@/app/_components/hero";
 import { getBooks } from "@/lib/books";
+import { WorkLife } from "@/app/_components/work-life";
 
 export const metadata: Metadata = {
   title: "Sebastian Wirkijowski - Software Engineer"
@@ -36,7 +37,7 @@ export default async function Home() {
           <Products />
           <SectionTag label={"Personal projects"} />
           <SectionTag label={"My tech stack"} />
-          <SectionTag label={"Work life"} />
+          <WorkLife />
           <SectionTag label={"Interests"} />
           <SectionTag label={"My Spotify playlist"} />
           <Bookshelf books={books} />
