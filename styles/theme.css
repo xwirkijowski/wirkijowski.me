@@ -37,4 +37,5 @@
 
   --font-sans: var(--font-inter-tight);
   --font-mono: var(--font-geist-mono), monospace;
+  --font-pixel: var(--font-geist-pixel), monospace;
 }

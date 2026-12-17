@@ -9,7 +9,7 @@ export function Hero () {
             <span className={"bg-foreground text-background border p-2 uppercase"}>Open to new roles</span>
             <a data-sfx className={"bg-background border p-2 uppercase"} target={"_blank"} href={"https://cal.com/wirkijowski/intro"}>Book a call</a>
           </div>
-          <h1 className={"text-6xl font-bold font-sans uppercase"}>Sebastian Wirkijowski</h1>
+          <h1 className={"text-6xl font-bold font-pixel uppercase"}>Sebastian Wirkijowski</h1>
           <p className={"text-lead"}>Software Engineer</p>
         </div>
         
