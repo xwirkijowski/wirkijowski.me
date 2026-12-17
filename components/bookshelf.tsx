@@ -14,6 +14,7 @@ import styles from "./bookshelf.module.css";
 import { useSound } from "@/hooks/use-sound";
 import { Range } from "@/components/range";
 import Link from "next/link";
+import { Button } from "@/components/button";
 
 type TSortingMode = {
   label: string;
@@ -61,16 +62,14 @@ export function Bookshelf({ books }: { books: TBook[] }) {
     <>
       <div className={styles.header}>
         <SectionTag label={"Bookshelf"} />
-        <button
-          type={"button"}
-          className={styles.optionsToggle}
+        <Button
+          size={"sm"}
           aria-expanded={optionsOpen}
           aria-controls={"bookshelf-options"}
-          data-sfx
           onClick={() => setOptionsOpen((v) => !v)}
         >
           {optionsOpen ? "Hide options" : "Options"}
-        </button>
+        </Button>
       </div>
       <div className={styles.bookshelf} data-options={optionsOpen ? "open" : "hidden"}>
         <div className={styles.main}>
@@ -116,8 +115,9 @@ export function Bookshelf({ books }: { books: TBook[] }) {
           <div className={styles.scaling}>
             <div className={styles.scalingHeader}>
               <label htmlFor={"book-scaling"} className={styles.scalingLabel}>Scaling</label>
-              <button
-                className={styles.resetButton}
+              <Button
+                size={"xxs"}
+                sfx={false}
                 disabled={normalizeFactor === NORMALIZATION_FACTOR}
                 data-sfx-hover
                 data-sfx-click-disabled
@@ -127,7 +127,7 @@ export function Bookshelf({ books }: { books: TBook[] }) {
                 }}
               >
                 Reset
-              </button>
+              </Button>
             </div>
             <Range id={"book-scaling"} aria-describedby={"book-scaling-description"} min={0} max={1} step={0.1} value={normalizeFactor} onChange={(v) => {hoverSound(); setNormalizeFactor(parseFloat(v.currentTarget.value))}} />
             <p id={"book-scaling-description"} className={styles.scalingDescription}>
