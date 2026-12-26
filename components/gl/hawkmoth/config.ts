@@ -20,6 +20,7 @@ export const CONFIG = {
   rise: 7.5,
   hero: { lift: { desktop: 0.2, mobile: 0.2 }, releaseAt: 0.5 },
   scrollDamping: 6,
+  scrollFade: { opacity: 0.25, end: 0.5 },
   originalStartView: {
     follow: [-10.169, -0.694, -19.362] as [number, number, number],
     lookAt: [-10.624, 7.739, -30.952] as [number, number, number],

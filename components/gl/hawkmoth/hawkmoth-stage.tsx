@@ -57,6 +57,9 @@ function Hawkmoth({ end, onReady }: SceneProps) {
     });
     gl.render(scene, camera);
 
+    const fade = MathUtils.smoothstep(progress.current, 0, CONFIG.scrollFade.end);
+    gl.domElement.style.opacity = String(MathUtils.lerp(1, CONFIG.scrollFade.opacity, fade));
+
     if (!ready.current) {
       ready.current = true;
       onReady();
