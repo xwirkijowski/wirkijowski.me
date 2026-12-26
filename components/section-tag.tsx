@@ -4,7 +4,7 @@ type Props = {
 }
 
 export const SectionTag = ({ index = true, label }: Props) => (
-  <div className={"inline-flex flex-row gap-2 w-fit leading-[1.5] items-center"}>
+  <div className={"mt-4 inline-flex flex-row gap-2 w-fit leading-[1.5] items-center"}>
     <span className={"flex flex-row bg-background border"}>
       <span className={"w-3 bg-stripes"} />
       {index && (
