@@ -3,7 +3,7 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
 
 export const buttonVariants = cva(
   [
-    "inline-flex items-center justify-center gap-2 border uppercase cursor-pointer transition-colors duration-50",
+    "inline-flex items-center justify-center gap-2 border uppercase cursor-pointer select-none transition-colors duration-50",
     "not-disabled:not-aria-disabled:active:translate-y-px",
     "disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50",
   ],
@@ -19,6 +19,11 @@ export const buttonVariants = cva(
         sm: "px-2 py-1 text-sm",
         md: "p-2",
         lg: "p-4",
+        "xxs-icon": "size-5 p-0 text-xs",
+        "xs-icon": "size-7 p-0 text-xs",
+        "sm-icon": "size-8 p-0 text-sm",
+        "md-icon": "size-10 p-0",
+        "lg-icon": "size-14 p-0",
       },
     },
     defaultVariants: {
