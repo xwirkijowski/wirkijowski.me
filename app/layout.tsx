@@ -4,22 +4,14 @@ import { HoverSfx } from "@/components/hover-sfx";
 import { SoundProvider } from "@/lib/sound-context";
 import clsx from "clsx";
 import type { Metadata } from "next";
-import { Geist_Mono, Geist_Pixel, Inter_Tight } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
+import { GeistMono } from "geist/font/mono";
+import { GeistPixelSquare } from "geist/font/pixel/square";
 import "@/styles/globals.css";
 import { ThemeProvider } from "next-themes";
 
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",
-  subsets: ["latin", "latin-ext"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin", "latin-ext"],
-});
-
-const geistPixel = Geist_Pixel({
-  variable: "--font-geist-pixel",
   subsets: ["latin", "latin-ext"],
 });
 
@@ -43,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${interTight.variable} ${geistMono.variable} ${geistPixel.variable} font-sans h-full antialiased`}
+      className={`${interTight.variable} ${GeistMono.variable} ${GeistPixelSquare.variable} font-sans h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col font-mono">
