@@ -12,15 +12,16 @@ export const metadata = {
   technologies: ["typescript", "python", "nextjs", "fastify", "hono", "postgres", "redis", "rabbitmq", "auth0", "stripe", "resend", "posthog", "grafana", "nginx", "docker"],
   links: ["https://yosa.ai"],
   image: "/projects/yosa/home-chat.png",
+  highlights: [
+    { value: "2.5K+", label: "Users" },
+    { value: "17K+", label: "Published articles" },
+    { value: "Avg. 4 mins", label: "Generation time" },
+  ],
   hasPage: true,
   index: true,
 };
 
-<Highlights items={[
-  { value: "2.5K+", label: "Users" },
-  { value: "17K+", label: "Published articles" },
-  { value: "Within 4 mins", label: "Ready to publish articles" },
-]} />
+<Highlights items={metadata.highlights} />
 
 ## About this product
 
@@ -63,49 +64,40 @@ YOSA helps content teams go from a topic to a finished article. It researches th
   { src: "/projects/yosa/organization-billing.png", alt: "Billing and invoice details" },
 ]} />
 
-## My work
+### Highlights
 
-When I joined, YOSA was a prototype about to start accepting closed-beta testers. It had been in development for at least 1.5 years by then.
-
-### After joining
-
-- Built a CRON manager with observability wrappers, retries, graceful error handling
-- Built a RabbitMQ client with confirm channels, dead-letter exchanges and retries, fail-fast logic and detailed logging
-- Implemented circuit breakers on external and internal services clients, with exponential backoff
-- Worked with our freelance designer to standardize more tokens (sizes, colors) and bring the frontend in line with the intended design
-- Ongoing bug fixing on the frontend based on Sentry and user reports
-- Spotted a security breach in our infrastructure and led the incident response
-- Hardened our infrastructure by closing open ports, locking down external database access and deploying SSH-only authentication
 - Took over product ownership and was promoted to Principal Engineer within 6 months
-
-### After taking over
-
-- Fixed ~70 known bugs in the first week, mostly by replacing unreliable technology
-- Rebuilt the frontend from a smaller existing app, including agent chat, the Canvas editor (comments, version history, PDF export), bulk CSV generation, Topic Research and Brand Voice
-- Implemented multi-tenant organization management with domain verification, invites, roles and usage limits
-- Localized the app and generated content into 6 languages
-- Assigned ownership over specific systems to other engineers
-- Introduced sharing functionality to let users generate previews of their articles
-- Led Stripe subscriptions, webhooks, checkout implementation from a specification I wrote for [Agent Monitor](/project/agent-monitor)
-- Documented core values, internal policies and deployment processes, and mapped all deployed services
-
-### After launch
-
-- Planned a new onboarding experience and worked with an engineer to build it
-- Led Canvas functionality expansion with Content Metrics, quick actions, better comments and new blocks
-- Led Brand Voice expansion to allow multiple styles per site, create guidelines from brief files and improve resulting output quality
+- Planned the migration from the OpenAI Responses API to the Agents SDK, cutting AI cost per task by 83% at the same volume
+- Architected a RAG system serving 16M+ vectors across 1.5K+ projects
 
 ### AI and content pipeline
 
-- Designed the multi-agent content pipeline (research, draft, evaluate, refine, publish) and wrote its system prompts, averaging under 4 minutes per article
-- Planned the migration from the OpenAI Responses API to the Agents SDK, which cut AI cost per task by 83% at the same volume, and later directed the move to the Vercel AI SDK
-- Architected the Knowledge Base and RAG system: ingestion of websites, documents and videos, chunking, embeddings, semantic retrieval and LLM reranking, with 16M+ vectors across 650+ projects
+- Designed the multi-agent pipeline (interpretation, research, outline, draft, evaluation and refinement) and wrote its system prompts; articles average under 4 minutes
+- Designed the Knowledge Base: website, document and video ingestion, semantic retrieval and LLM reranking
+- Directed the later move to the Vercel AI SDK
 
-### Platform and infrastructure
+### Platform and reliability
 
-- Led the migration from CommonJS to modern TypeScript to speed up development
-- Led the frontend migration from React with React Router to Next.js App Router to cut recurring bugs and bloat
-- Migrated the frontend from React Suite to Radix, shadcn/ui and Tailwind CSS to fix table issues and unpredictable component behaviour
-- Replaced an outdated ELK logging setup with a Grafana stack and full OpenTelemetry instrumentation across all services
+- Built the job scheduler and RabbitMQ client, with retries, dead-letter exchanges and confirm channels
+- Added circuit breakers with exponential backoff to internal and external service clients
+- Introduced Ansible and a standardized inventory across our shared fleet of 15+ servers, keeping configuration and updates consistent
+- Defined Grafana dashboards and alerts for outages, instance restarts and container memory, and tracked P50/P90/P99 for LLM response times and for content generation, topic research and brand voice generation
+- Replaced ELK with Grafana and OpenTelemetry instrumentation across all services
+- Strengthened network, database and server access controls
+- Led the migration from CommonJS to modern TypeScript
+
+### Product and frontend
+
+- Led the frontend rebuild from a React SPA to Next.js, and replaced React Suite with Radix, shadcn/ui and Tailwind CSS, to cut recurring bugs
+- Fixed ~70 known bugs in the first week after taking over
+- Designed multi-tenant organizations with roles, invites and usage limits
+- Designed abuse protection: domain verification, rate limits and free-trial abuse prevention
+- Led the Stripe billing implementation, reusing a specification I wrote for [Agent Monitor](/project/agent-monitor)
+- Led the expansion of Canvas, Brand Voice and onboarding after launch
+
+### Leadership
+
+- Assigned system ownership across the engineering team
+- Documented engineering values, policies, deployment processes and the service landscape
 
 More to be added...
