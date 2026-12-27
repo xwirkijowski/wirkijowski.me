@@ -1,6 +1,7 @@
 "use client";
 
 import clsx from "clsx";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const FOOTER_GAP = 16;
@@ -15,9 +16,10 @@ export function SectionWidget() {
   const [active, setActive] = useState(0);
   const [hidden, setHidden] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const isHome = usePathname() === "/";
 
   useEffect(() => {
-    const elements = Array.from(document.querySelectorAll<HTMLElement>("main h2"));
+    const elements = Array.from(document.querySelectorAll<HTMLElement>("main h2")).filter((element) => element.checkVisibility());
     setSections(elements.map((element) => ({ element, label: element.textContent ?? "" })));
 
     const observer = new IntersectionObserver(
@@ -53,7 +55,7 @@ export function SectionWidget() {
     };
   }, [hasSections]);
 
-  if (!hasSections) return null;
+  if (!isHome || !hasSections) return null;
 
   return (
     <nav
