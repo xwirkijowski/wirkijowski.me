@@ -1,0 +1,38 @@
+import { Highlights } from "@/components/highlights";
+import { FlowDiagram } from "@/components/flow-diagram";
+import { EMBEDBASE } from "@/content/diagrams/embedbase";
+
+export const metadata = {
+  order: 7,
+  type: "product",
+  title: "EmbedBase",
+  experience: 11,
+  description: "Search over crawled website content, with an embeddable widget. Discontinued.",
+  technologies: ["typescript", "python", "react", "express", "postgres", "qdrant", "redis", "rabbitmq", "auth0", "nginx", "docker", "grafana"],
+  hasPage: true,
+  index: true,
+};
+
+<Highlights items={[
+  { value: "2 weeks", label: "Idea to MVP" },
+]} />
+
+## About this product
+
+EmbedBase made website content searchable by meaning and answerable through chat. It has since been discontinued and its functionality has been merged into YOSA.
+
+- Semantic search over crawled website content
+- Embeddable chat widget
+- Site integrations
+- Uploaded user documents
+- Chat models from Anthropic, Gemini, OpenAI and DeepSeek
+
+<Callout title="Fun fact">
+  EmbedBase withstood prompt-injection and abuse testing by the Military University of Technology (WAT).
+</Callout>
+
+## Architecture
+
+<FlowDiagram diagram={EMBEDBASE} label="EmbedBase architecture: a React frontend, site integrations and a chat widget call an Express API, which stores uploads in MinIO, searches a Django and Qdrant vector content service and calls AI providers" />
+
+More to be added...

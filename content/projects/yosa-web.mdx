@@ -1,0 +1,31 @@
+import { Highlights } from "@/components/highlights";
+import { Gallery } from "@/components/gallery";
+
+export const metadata = {
+  order: 8,
+  type: "website",
+  title: "YOSA Website",
+  experience: 13,
+  related: ["yosa"],
+  description: "Marketing site, blog and documentation for YOSA, built with Next.js and Payload.",
+  technologies: ["typescript", "react", "nextjs", "payload", "nginx", "docker"],
+  links: ["https://yosa.ai"],
+  image: "/projects/yosa-web/yosa-web-home.png",
+  hasPage: true,
+  index: true,
+};
+
+<Highlights items={[
+  { value: "SSG + ISR", label: "Rendering" },
+  { value: "Design + Development", label: "Full ownership" },
+]} />
+
+<Gallery width={3840} height={2456} columns={1} images={[
+  { src: "/projects/yosa-web/yosa-web-home.png", alt: "YOSA home page" },
+  { src: "/projects/yosa-web/yosa-web-content-generation-page.png", alt: "Content generation feature page" },
+  { src: "/projects/yosa-web/yosa-web-form.png", alt: "Enterprise quote request form" },
+  { src: "/projects/yosa-web/yosa-web-blog.png", alt: "Blog article page" },
+  { src: "/projects/yosa-web/yosa-web-docs.png", alt: "Documentation page" },
+]} />
+
+More to be added...

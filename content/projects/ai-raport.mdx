@@ -1,0 +1,59 @@
+import { Highlights } from "@/components/highlights";
+import { Gallery } from "@/components/gallery";
+import { FlowDiagram } from "@/components/flow-diagram";
+import { AI_RAPORT } from "@/content/diagrams/ai-raport";
+
+export const metadata = {
+  order: 2,
+  type: "product",
+  title: "AI Raport",
+  experience: 14,
+  description: "Reports on how visible brands and domains are in AI answers.",
+  technologies: ["typescript", "nextjs", "fastify", "postgres", "redis", "rabbitmq", "betterauth", "stripe", "resend", "posthog", "grafana", "nginx", "docker"],
+  links: ["https://airaport.pl"],
+  image: "/projects/ai-raport/home.png",
+  hasPage: true,
+};
+
+<Highlights items={[
+  { value: "1.2M+", label: "Monthly response scrapes" },
+]} />
+
+## About this product
+
+AI Raport shows whether ChatGPT recommends a brand or website, where it ranks, and which sources the answers rely on.
+
+- Brand and product rankings by category
+- Brand reports with positions, most recommended products and prompts
+- Domain reports with visibility comparison and share of voice
+- Full AI answers with their mentions and sources
+- Prompt suggestions from users
+- MCP access for AI assistants
+
+## Architecture
+
+<FlowDiagram diagram={AI_RAPORT} label="AI Raport architecture: a Next.js frontend and AI assistants call a Fastify API, which runs a research pipeline that collects AI answers, extracts brands and indexes reports" />
+
+## Screens
+
+<Gallery width={2880} height={1620} columns={2} images={[
+    { src: "/projects/ai-raport/home.png", alt: "Home page" },
+    { src: "/projects/ai-raport/categories.png", alt: "Product categories" },
+    { src: "/projects/ai-raport/search.png", alt: "Search" },
+    { src: "/projects/ai-raport/category-brands.png", alt: "Brands recommended in a category (paywall: places 6–20 need a subscription)" },
+    { src: "/projects/ai-raport/category-domains.png", alt: "Domains recommended in a category (paywall: answer sources need a subscription)" },
+    { src: "/projects/ai-raport/brand-overview.png", alt: "Brand report" },
+    { src: "/projects/ai-raport/brand-positions.png", alt: "Brand positions in answers" },
+    { src: "/projects/ai-raport/brand-products.png", alt: "Most recommended products" },
+    { src: "/projects/ai-raport/brand-prompts.png", alt: "Brand prompts" },
+    { src: "/projects/ai-raport/prompt-answer.png", alt: "AI answer with mentions and sources" },
+    { src: "/projects/ai-raport/domain-overview.png", alt: "Domain report" },
+    { src: "/projects/ai-raport/domain-visibility.png", alt: "Domain visibility comparison" },
+    { src: "/projects/ai-raport/domain-categories.png", alt: "Share of voice by category" },
+    { src: "/projects/ai-raport/domain-prompts.png", alt: "Domain prompts" },
+    { src: "/projects/ai-raport/suggest-prompts.png", alt: "Suggesting prompts" },
+    { src: "/projects/ai-raport/account.png", alt: "Account" },
+    { src: "/projects/ai-raport/mcp-credits.png", alt: "MCP credits" },
+  ]} />
+
+More to be added...

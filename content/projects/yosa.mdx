@@ -1,0 +1,111 @@
+import { Highlights } from "@/components/highlights";
+import { Gallery } from "@/components/gallery";
+import { FlowDiagram } from "@/components/flow-diagram";
+import { YOSA } from "@/content/diagrams/yosa";
+
+export const metadata = {
+  order: 6,
+  type: "product",
+  title: "YOSA",
+  experience: 13,
+  description: "AI assistant for researching, structuring and writing content.",
+  technologies: ["typescript", "python", "nextjs", "fastify", "hono", "postgres", "redis", "rabbitmq", "auth0", "stripe", "resend", "posthog", "grafana", "nginx", "docker"],
+  links: ["https://yosa.ai"],
+  image: "/projects/yosa/home-chat.png",
+  hasPage: true,
+  index: true,
+};
+
+<Highlights items={[
+  { value: "2.5K+", label: "Users" },
+  { value: "17K+", label: "Published articles" },
+  { value: "Within 4 mins", label: "Ready to publish articles" },
+]} />
+
+## About this product
+
+YOSA helps content teams go from a topic to a finished article. It researches the subject, drafts in a canvas editor and lets you refine the text through chat.
+
+- Topic research and content generation, including from videos
+- Canvas editor with an SEO panel, chat editing and comments
+- Knowledge base built from website URLs, video transcripts and files such as ebooks and internal documents
+- Brand voice profiles and briefs
+- Google result and social share previews, and draft sharing by link
+- Detailed access management with roles and project assignments, designed with SEO agencies in mind
+- Projects, organization usage overview and billing
+
+## Architecture
+
+<FlowDiagram diagram={YOSA} label="YOSA architecture: a Next.js frontend and a React admin app talk to microservices for the core API, files, media, keywords, knowledge and web indexing" />
+
+## Screens
+
+<Gallery width={2880} height={1620} columns={2} images={[
+  { src: "/projects/yosa/home-chat.png", alt: "Home in chat mode" },
+  { src: "/projects/yosa/home-from-video.png", alt: "Creating content from a video" },
+  { src: "/projects/yosa/topic-research.png", alt: "Topic research results" },
+  { src: "/projects/yosa/content-list.png", alt: "List of generated content" },
+  { src: "/projects/yosa/canvas-editor.png", alt: "Canvas editor with SEO panel" },
+  { src: "/projects/yosa/canvas-chat-edit.png", alt: "Editing a draft through chat" },
+  { src: "/projects/yosa/canvas-comments.png", alt: "Comments on a draft" },
+  { src: "/projects/yosa/canvas-light-lenses.png", alt: "Canvas editor in light mode" },
+  { src: "/projects/yosa/canvas-share-dialog.png", alt: "Sharing a draft by link" },
+  { src: "/projects/yosa/preview-article.png", alt: "Public article preview" },
+  { src: "/projects/yosa/preview-faq.png", alt: "Public preview, FAQ and call to action" },
+  { src: "/projects/yosa/preview-google.png", alt: "Google result preview" },
+  { src: "/projects/yosa/preview-social.png", alt: "Social share preview" },
+  { src: "/projects/yosa/knowledge-base-website.png", alt: "Website URLs in the knowledge base" },
+  { src: "/projects/yosa/transcript-camera.png", alt: "Video transcript in the knowledge base" },
+  { src: "/projects/yosa/brand-voice-editor.png", alt: "Brand voice editor" },
+  { src: "/projects/yosa/brand-voice-briefs.png", alt: "Brand voice briefs" },
+  { src: "/projects/yosa/projects-list.png", alt: "Project list" },
+  { src: "/projects/yosa/organization-overview.png", alt: "Organization usage overview" },
+  { src: "/projects/yosa/organization-billing.png", alt: "Billing and invoice details" },
+]} />
+
+## My work
+
+When I joined, YOSA was a prototype about to start accepting closed-beta testers. It had been in development for at least 1.5 years by then.
+
+### After joining
+
+- Built a CRON manager with observability wrappers, retries, graceful error handling
+- Built a RabbitMQ client with confirm channels, dead-letter exchanges and retries, fail-fast logic and detailed logging
+- Implemented circuit breakers on external and internal services clients, with exponential backoff
+- Worked with our freelance designer to standardize more tokens (sizes, colors) and bring the frontend in line with the intended design
+- Ongoing bug fixing on the frontend based on Sentry and user reports
+- Spotted a security breach in our infrastructure and led the incident response
+- Hardened our infrastructure by closing open ports, locking down external database access and deploying SSH-only authentication
+- Took over product ownership and was promoted to Principal Engineer within 6 months
+
+### After taking over
+
+- Fixed ~70 known bugs in the first week, mostly by replacing unreliable technology
+- Rebuilt the frontend from a smaller existing app, including agent chat, the Canvas editor (comments, version history, PDF export), bulk CSV generation, Topic Research and Brand Voice
+- Implemented multi-tenant organization management with domain verification, invites, roles and usage limits
+- Localized the app and generated content into 6 languages
+- Assigned ownership over specific systems to other engineers
+- Introduced sharing functionality to let users generate previews of their articles
+- Led Stripe subscriptions, webhooks, checkout implementation from a specification I wrote for [Agent Monitor](/project/agent-monitor)
+- Documented core values, internal policies and deployment processes, and mapped all deployed services
+
+### After launch
+
+- Planned a new onboarding experience and worked with an engineer to build it
+- Led Canvas functionality expansion with Content Metrics, quick actions, better comments and new blocks
+- Led Brand Voice expansion to allow multiple styles per site, create guidelines from brief files and improve resulting output quality
+
+### AI and content pipeline
+
+- Designed the multi-agent content pipeline (research, draft, evaluate, refine, publish) and wrote its system prompts, averaging under 4 minutes per article
+- Planned the migration from the OpenAI Responses API to the Agents SDK, which cut AI cost per task by 83% at the same volume, and later directed the move to the Vercel AI SDK
+- Architected the Knowledge Base and RAG system: ingestion of websites, documents and videos, chunking, embeddings, semantic retrieval and LLM reranking, with 16M+ vectors across 650+ projects
+
+### Platform and infrastructure
+
+- Led the migration from CommonJS to modern TypeScript to speed up development
+- Led the frontend migration from React with React Router to Next.js App Router to cut recurring bugs and bloat
+- Migrated the frontend from React Suite to Radix, shadcn/ui and Tailwind CSS to fix table issues and unpredictable component behaviour
+- Replaced an outdated ELK logging setup with a Grafana stack and full OpenTelemetry instrumentation across all services
+
+More to be added...

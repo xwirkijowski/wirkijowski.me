@@ -1,0 +1,46 @@
+import { Highlights } from "@/components/highlights";
+import { FlowDiagram } from "@/components/flow-diagram";
+import { HYPERBNY_OS } from "@/content/diagrams/hyperbny-os";
+
+export const metadata = {
+  order: 1,
+  type: "product",
+  title: "HyperBNY OS",
+  experience: 7,
+  description: "Commissions, customers and social media for artists, managed in one place. Under active development.",
+  technologies: ["nextjs", "fastify", "betterauth", "neon", "postgres", "resend", "docker", "gcp"],
+  hasPage: true,
+};
+
+## About this product
+
+HyperBNY OS is a platform that keeps an artist's business in one place.
+
+- Commission management
+- Customer management
+- Social media management
+- Sign-in with Google, Discord or Facebook
+
+## Architecture
+
+<FlowDiagram diagram={HYPERBNY_OS} label="HyperBNY OS architecture: a Next.js frontend and a platform running on Google Cloud Platform, where the frontend talks to a Fastify core API and a separate identity service built with Better Auth, each with its own database in Neon; both send email through Resend; the identity service offers social login with Google, Discord and Facebook" />
+
+## Motivation
+
+A lot of my friends are digital artists who share common pain points.
+
+When an artist is starting out, first thing they usually do is set up a PayPal account and a Trello board that includes their contact info, terms of service, prices and current queue.
+
+After my wife made her debut, I noticed that a lot of non-professional artists struggle to organize their work and keep track of what's going on. 
+My first instinct was to create a few Notion pages so my wife can keep track of her commissions and customers. It was an improvement, but added yet another tool to update and switch between.
+
+And then it hit me, why not just make the platform she needs?
+
+Common problems identified:
+- **Lack of privacy** → PayPal may include your real address, which is stressful for internet artists
+- **Receiving payments** → artists have limited options for receiving international transactions, and lose money on currency conversions of payouts
+- **Managing channels** → commissioners reach out wherever they find you, and you need to be visible to them on Instagram, X, Discord
+- **Sending results** → you must either host it or send it via email for best quality
+- **Organizing work** → different tools for commissions, kanban boards, queues
+
+More to be added...

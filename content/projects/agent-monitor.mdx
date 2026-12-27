@@ -1,0 +1,84 @@
+import { Highlights } from "@/components/highlights";
+import { Gallery } from "@/components/gallery";
+import { FlowDiagram } from "@/components/flow-diagram";
+import { AGENT_MONITOR } from "@/content/diagrams/agent-monitor";
+
+export const metadata = {
+  order: 5,
+  type: "product",
+  title: "Agent Monitor",
+  experience: 12,
+  description: "Tracks AI and bot traffic on websites.",
+  technologies: ["typescript", "nodejs", "react", "fastify", "postgres", "redis", "rabbitmq", "auth0", "stripe", "cloudflare", "gcp", "wordpress", "prestashop", "grafana", "nginx", "docker"],
+  links: ["https://agentmonitor.io", "https://www.producthunt.com/products/agent-monitor-track-ai-traffic", "https://github.com/agent-monitor"],
+  image: "/projects/agent-monitor/overview.png",
+  hasPage: true,
+  index: true,
+};
+
+<Highlights items={[
+  { value: "3.5 weeks", label: "Idea to production" },
+  { value: "100M+", label: "Events per month" },
+  { value: "Up to ~2.2K/s", label: "Events per instance" },
+]} />
+
+## About this product
+
+Agent Monitor shows which bots and AI services visit a website, what they read, and how much traffic AI sends back.
+
+- Bot traffic by category, including AI data scrapers
+- ChatGPT citations over time and recently cited pages
+- Conversions, a data explorer and a URL inspector
+- Integrations for WordPress, PrestaShop, Cloudflare, Google Cloud and Node.js
+- MCP server for AI assistants
+- Data sync with Google Search Console and Bing Webmaster Tools
+- Site sharing and transfer, team invites and subscription plans
+
+## Architecture
+
+<FlowDiagram diagram={AGENT_MONITOR} label="Agent Monitor architecture: plugins, edge and code integrations send events to an ingest API, an ingest pipeline fed by RabbitMQ writes them into TimescaleDB, and the core API serves the dashboard and syncs data with Google Search Console and Bing Webmaster Tools" />
+
+## Screens
+
+<Gallery width={2880} height={1620} columns={2} images={[
+{ src: "/projects/agent-monitor/sign-in.png", alt: "Sign in" },
+  { src: "/projects/agent-monitor/overview.png", alt: "Traffic overview" },
+  { src: "/projects/agent-monitor/date-range.png", alt: "Picking a date range" },
+  { src: "/projects/agent-monitor/overview-metric-tooltip.png", alt: "Metric explanation tooltip" },
+  { src: "/projects/agent-monitor/ai-traffic.png", alt: "AI data scraper traffic" },
+  { src: "/projects/agent-monitor/bot-traffic.png", alt: "Bot traffic by category" },
+  { src: "/projects/agent-monitor/ai-citations.png", alt: "ChatGPT citations over time" },
+  { src: "/projects/agent-monitor/ai-citations-pages.png", alt: "Pages recently cited by ChatGPT" },
+  { src: "/projects/agent-monitor/conversions-list.png", alt: "Conversions" },
+  { src: "/projects/agent-monitor/data-explorer.png", alt: "Data explorer" },
+  { src: "/projects/agent-monitor/url-inspector.png", alt: "URL inspector" },
+  { src: "/projects/agent-monitor/integrate.png", alt: "Integrating a site" },
+  { src: "/projects/agent-monitor/integrate-prestashop.png", alt: "PrestaShop integration guide" },
+  { src: "/projects/agent-monitor/mcp.png", alt: "MCP server setup" },
+  { src: "/projects/agent-monitor/site-sharing.png", alt: "Sharing a site with another organization" },
+  { src: "/projects/agent-monitor/site-transfer.png", alt: "Transferring a site" },
+  { src: "/projects/agent-monitor/team-invite.png", alt: "Inviting a team member" },
+  { src: "/projects/agent-monitor/plans.png", alt: "Plan selection" },
+  { src: "/projects/agent-monitor/checkout.png", alt: "Checkout" },
+]} />
+
+## My role
+
+- Planned the architecture, selected the tech stack
+- Built the traffic classification logic in Fastify
+- Designed and created the React frontend
+- Led another engineer's work on the API
+- Designed the site sharing, transfers and member invite functions and delegated implementation
+- Built data collection integrations (WordPress, PrestaShop, NodeSDK, Cloudflare Worker)
+- Implemented Stripe subscriptions, webhooks and checkout, later turned into a reusable specification for engineers
+- Handled GTM and planned the Product Hunt campaign
+
+### After launch
+
+- Handed the API and frontend over to dedicated engineers
+- Designed URL Inspector, ChatGPT Citations, Data Explorer, Conversion features and delegated implementation
+- Designed the ingestion service and led its separation from the monolith
+- Implemented standalone OAuth (independent of Auth0) and MCP server
+- Took part in sales, personally closed 2 enterprise clients
+
+More to be added...

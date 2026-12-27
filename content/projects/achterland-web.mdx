@@ -1,0 +1,29 @@
+import { Highlights } from "@/components/highlights";
+import { Gallery } from "@/components/gallery";
+
+export const metadata = {
+  order: 9,
+  type: "website",
+  title: "Achterland Website",
+  experience: 7,
+  description: "Website for a guesthouse and restaurant on Usedom, with room and table requests, built with Astro and React.",
+  technologies: ["typescript", "astro", "react", "graphql", "wordpress", "nginx", "docker"],
+  links: ["https://achterland.eu"],
+  image: "/projects/achterland-web/home.png",
+  hasPage: true,
+  index: true,
+};
+
+<Gallery width={2880} height={1620} columns={2} images={[
+  { src: "/projects/achterland-web/home.png", alt: "Home page" },
+  { src: "/projects/achterland-web/home-restaurant.png", alt: "Restaurant section" },
+  { src: "/projects/achterland-web/home-faq.png", alt: "Frequently asked questions" },
+  { src: "/projects/achterland-web/home-surroundings.png", alt: "Surroundings and map" },
+  { src: "/projects/achterland-web/room.png", alt: "Room page" },
+  { src: "/projects/achterland-web/table-reservation.png", alt: "Table reservation form" },
+  { src: "/projects/achterland-web/blog-post.png", alt: "Blog post" },
+  { src: "/projects/achterland-web/footer.png", alt: "Footer" },
+  { src: "/projects/achterland-web/cookie-consent.png", alt: "Cookie consent settings" },
+]} />
+
+More to be added...

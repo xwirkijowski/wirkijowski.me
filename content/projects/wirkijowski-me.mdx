@@ -1,0 +1,27 @@
+import { FlowDiagram } from "@/components/flow-diagram";
+import { WIRKIJOWSKI_ME } from "@/content/diagrams/wirkijowski-me";
+
+export const metadata = {
+  order: 16,
+  type: "personal",
+  title: "wirkijowski.me",
+  description: "My portfolio, the site you are looking at.",
+  technologies: ["typescript", "nextjs", "react", "tailwind", "docker", "gcp", "cloudflare"],
+  links: ["https://wirkijowski.me", "https://github.com/xwirkijowski/wirkijowski.me"],
+  hasPage: true,
+};
+
+## About this project
+
+My personal site with my work history, tech stack and the things I have built.
+
+- Project pages written in MDX, with architecture diagrams and screenshot galleries
+- A 3D hawkmoth rendered with Three.js
+- A bookshelf of books
+- Light and dark themes, with interface sounds
+
+## Architecture
+
+<FlowDiagram diagram={WIRKIJOWSKI_ME} label="Deployment pipeline: GitHub triggers Google Cloud Build, which builds a standalone Next.js Docker image, pushes it to Artifact Registry and deploys it to Cloud Run, which serves visitors on the wirkijowski.me domain" />
+
+More to be added...

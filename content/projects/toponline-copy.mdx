@@ -1,0 +1,53 @@
+import { Highlights } from "@/components/highlights";
+import { Gallery } from "@/components/gallery";
+import { FlowDiagram } from "@/components/flow-diagram";
+import { TOPONLINE_COPY } from "@/content/diagrams/toponline-copy";
+
+export const metadata = {
+  order: 10,
+  type: "internal_tool",
+  title: "Top Online Copy App",
+  experience: 14,
+  technologies: ["typescript", "react", "fastify", "betterauth", "postgres", "redis", "nginx", "docker"],
+  description: "Content orders for an agency, from brief to review and delivery.",
+  image: "/projects/toponline-copy/order-detail.png",
+  hasPage: true,
+  index: true,
+};
+
+<Highlights items={[
+  { value: "2 weeks", label: "Rebuild to rollout" },
+  { value: "<1%", label: "Client rejections" },
+  { value: "2", label: "Engineers" },
+]} />
+
+## About this tool
+
+Top Online Copy App runs an agency's content orders in one place, from the brief to the client's review and delivery. I led its rebuild and migration with a team of 2 engineers, and it was rolled out to all clients.
+
+- Content orders with briefs
+- Separate client view
+- Article editing with scoring
+- Inline comments and version history
+- Shareable article for review
+- Google result preview
+- Integration with YOSA
+
+## Architecture
+
+<FlowDiagram diagram={TOPONLINE_COPY} label="Copy App architecture: a React frontend talks to a platform with a Fastify API, Better Auth, Postgres and Redis, which integrates with YOSA and internal systems such as Top Online MCP, uses Anthropic for evaluations, links to a private publishing network for linkbuilding and reports to an observability stack" />
+
+## Screens
+
+<Gallery width={2880} height={1620} columns={2} images={[
+    { src: "/projects/toponline-copy/orders.png", alt: "Content orders" },
+    { src: "/projects/toponline-copy/new-order.png", alt: "Creating an order" },
+    { src: "/projects/toponline-copy/client.png", alt: "Client view" },
+    { src: "/projects/toponline-copy/order-detail.png", alt: "Order with article and scoring" },
+    { src: "/projects/toponline-copy/comments.png", alt: "Inline comments" },
+    { src: "/projects/toponline-copy/version-history.png", alt: "Version from edit history" },
+    { src: "/projects/toponline-copy/shared-article.png", alt: "Shared article for review" },
+    { src: "/projects/toponline-copy/google-preview.png", alt: "Google preview" },
+  ]} />
+
+More to be added...

@@ -1,0 +1,45 @@
+import { FlowDiagram } from "@/components/flow-diagram";
+import { Gallery } from "@/components/gallery";
+import { Highlights } from "@/components/highlights";
+import { TOPONLINE_MCP } from "@/content/diagrams/toponline-mcp";
+
+export const metadata = {
+  order: 14,
+  type: "internal_tool",
+  title: "Top Online MCP",
+  experience: 14,
+  related: ["toponline-copy"],
+  description: "Internal MCP server giving central access to company systems and SEO tools.",
+  technologies: ["typescript", "nextjs", "fastify", "betterauth", "postgres", "redis", "nginx", "docker"],
+  image: "/projects/toponline-mcp/dashboard.png",
+  hasPage: true,
+  index: true,
+};
+
+<Highlights items={[{ value: "49", label: "MCP tools" }, { value: "2 days", label: "From idea to rollout" } ]} />
+
+## About this tool
+
+Top Online MCP lets AI assistants work with the company's systems and SEO tools from one place.
+
+- Tools, plus resources such as prompts
+- Role-based access control (RBAC)
+- Auditing of tool use
+- Central access to company systems
+- Access to SEO tools
+- Connected with AI Audit, AI Raport and the Copy App
+- Connected with Notion and Google Workspace
+
+## Architecture
+
+<FlowDiagram diagram={TOPONLINE_MCP} label="Top Online MCP architecture: AI assistants connect over MCP and a Next.js frontend connects to a monolith with an MCP module, Fastify API, Better Auth, Postgres and Redis, which connects to integrations (AI Audit, AI Raport, the Copy App, Google Workspace, Notion, SEO data providers and other company systems) and reports to an observability stack" />
+
+## Screens
+
+<Gallery width={2880} height={1620} columns={2} images={[
+    { src: "/projects/toponline-mcp/sign-in.png", alt: "Sign in" },
+    { src: "/projects/toponline-mcp/dashboard.png", alt: "Usage dashboard and tool calls" },
+    { src: "/projects/toponline-mcp/account.png", alt: "Workspace members" },
+  ]} />
+
+More to be added...

@@ -1,0 +1,39 @@
+import { Gallery } from "@/components/gallery";
+import { FlowDiagram } from "@/components/flow-diagram";
+import { AI_AUDIT } from "@/content/diagrams/ai-audit";
+
+export const metadata = {
+  order: 3,
+  type: "product",
+  title: "AI Audit",
+  description: "Free scanner that scores how ready a website is for AI agents.",
+  technologies: ["fastify", "postgres", "redis", "rabbitmq", "cloudflare", "nginx", "docker", "grafana"],
+  links: ["https://toponline.pl/narzedzia-seo/audyt-ai/"],
+  image: "/projects/ai-audit/start.png",
+  hasPage: true,
+  index: true,
+};
+
+## About this product
+
+AI Audit is a free scanner that checks how ready a website is for AI agents and explains what to improve.
+
+- Overall score with a written summary
+- Every checked factor, each with an explanation
+- Score history over time
+
+## Architecture
+
+<FlowDiagram diagram={AI_AUDIT} label="AI Audit architecture: toponline.pl connects to a platform with a Fastify API, Postgres, Redis and RabbitMQ, which looks up DNS records, fetches external websites directly and through Firecrawl, probes external MCP servers, queries the CrUX API, calls Anthropic for summaries and reports to an observability stack" />
+
+## Screens
+
+<Gallery width={2880} height={1620} columns={2} images={[
+  { src: "/projects/ai-audit/start.png", alt: "Start a scan" },
+  { src: "/projects/ai-audit/result.png", alt: "Audit score and summary" },
+  { src: "/projects/ai-audit/factors.png", alt: "All checked factors" },
+  { src: "/projects/ai-audit/factor-details.png", alt: "Factor explanations" },
+  { src: "/projects/ai-audit/score-history.png", alt: "Score over time" },
+]} />
+
+More to be added...
