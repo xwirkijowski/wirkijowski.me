@@ -14,7 +14,7 @@ export const metadata = {
   image: "/projects/agent-monitor/overview.png",
   highlights: [
     { value: "3.5 weeks", label: "Idea to production" },
-    { value: "100M+", label: "Events per month" },
+    { value: "~740M", label: "Requests per month" },
     { value: "Up to ~2.2K/s", label: "Events per instance" },
   ],
   hasPage: true,
@@ -63,25 +63,43 @@ Agent Monitor shows which bots and AI services visit a website, what they read, 
   { src: "/projects/agent-monitor/checkout.png", alt: "Checkout" },
 ]} />
 
-## My role
+## My work
 
-- Planned the architecture, selected the tech stack
-- Built the traffic classification logic in Fastify
-- Designed and created the React frontend
-- Led another engineer's work on the API
-- Designed the site sharing, transfers and member invite functions and delegated implementation
-- Built data collection integrations (WordPress, PrestaShop, NodeSDK, Cloudflare Worker)
-- Implemented Stripe subscriptions, webhooks and checkout, later turned into a reusable specification for engineers
-- Handled GTM and planned the Product Hunt campaign
+I took Agent Monitor from idea to production in 3.5 weeks, then handed the API and frontend over to dedicated engineers and moved on to architecture, new features and client work.
 
-### After launch
+### Highlights
 
-- Handed the API and frontend over to dedicated engineers
-- Designed URL Inspector, ChatGPT Citations, Data Explorer, Conversion features and delegated implementation
-- Designed the ingestion service and led its separation from the monolith
-- Implemented standalone OAuth (independent of Auth0) and MCP server
-- Brought servers into a shared Ansible-managed inventory to keep configuration and updates consistent
-- Defined Grafana dashboards and alerts for outages, instance restarts and container memory, and tracked event ingestion rate and P50/P90/P99 latency
-- Took part in sales, personally closed 2 enterprise clients
+- Built the traffic classification and bot verification behind a platform that has handled ~740M requests a month, with peaks of 500+ per second
+- Split event ingestion out of the monolith when write volume began slowing down the product
+- Closed 2 enterprise clients: a global adtech company and a multinational retail chain
 
-More to be added...
+### Architecture and ingestion
+
+- Selected the tech stack, planned the architecture and led API development during the initial build
+- Designed the standalone ingestion service and led the migration to it, after heavy writes and high connection counts strained the database pool and slowed down reads
+- Kept existing integrations working through a legacy bridge that forwards their traffic to the new service over RabbitMQ
+- Designed ingestion to filter out 80%+ of incoming traffic before storage, keeping 100M+ events a month and discarding junk such as file scanners, botnets and DDoS floods
+- Built data collection integrations for WordPress, PrestaShop, Cloudflare Workers and Node.js
+- Built the MCP server and a standalone OAuth implementation, independent of Auth0, giving AI assistants access to traffic data
+
+### Traffic classification
+
+- Built the classification logic in Fastify, identifying AI services, bots and traffic from commercial data centers (e.g. AWS, GCP, Hetzner)
+- Built bot identity verification using operators' published IP ranges and reverse DNS lookups, separating genuine crawlers from spoofed user agents
+- Built detection for botnets and traffic floods by correlating IP addresses and user agent patterns over short time windows
+
+### Product and frontend
+
+- Designed and built the original React frontend
+- Implemented Stripe subscriptions, webhooks and checkout, then turned the work into a specification reused in [YOSA](/project/yosa)
+- Designed URL Inspector, ChatGPT Citations, Data Explorer, Conversions, site sharing, site transfers and member invites, with engineers implementing them
+
+### Reliability
+
+- Defined Grafana dashboards and alerts for outages, instance restarts and container memory, and tracked ingestion rate and P50/P90/P99 latency
+- Brought servers into a shared Ansible inventory, keeping configuration and updates consistent
+
+### Clients and go-to-market
+
+- Ran enterprise client meetings, advised client teams on implementation, and turned their ongoing feedback into product features
+- Planned the go-to-market strategy and the Product Hunt campaign
