@@ -7,7 +7,6 @@ export function Hero () {
         <div className={"flex flex-col gap-4 items-start"}>
           <div className={"flex flex-row gap-2"}>
             <span className={"bg-foreground text-background border p-2 uppercase"}>Open to new roles</span>
-            <a data-sfx className={"bg-background border p-2 uppercase"} target={"_blank"} href={"https://cal.com/wirkijowski/intro"}>Book a call</a>
           </div>
           <h1 className={"text-6xl font-bold font-pixel uppercase"}>Sebastian Wirkijowski</h1>
           <p className={"text-lead"}>Software Engineer</p>
@@ -18,9 +17,8 @@ export function Hero () {
             I take SaaS products from idea, through architecture to production, and lead the teams that build them.
           </p>
           <p className={"col-span-12 sm:col-span-5"}>
-            Head of Product Engineering at <ExternalLink href={"https://toponline.pl"}>Top Online</ExternalLink>. Principal Engineer at <ExternalLink href={"https://airaport.pl"}>AI Raport</ExternalLink> and <ExternalLink href={"https://agentmonitor.io"}>Agent Monitor</ExternalLink>.
+            Head of Product Engineering at <ExternalLink href={"https://toponline.pl"}>Top Online</ExternalLink>. Principal Engineer at <ExternalLink href={"https://yosa.ai"}>YOSA</ExternalLink>, Founding Engineer at <ExternalLink href={"https://agentmonitor.io"}>Agent Monitor</ExternalLink>.
           </p>
-          <p className={"col-span-12 sm:col-span-2"}>Exploring code since since I was 12 years old.</p>
         </div>
       </div>
     </section>
