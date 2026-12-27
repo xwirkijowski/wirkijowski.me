@@ -1,5 +1,6 @@
 import { Copyright } from "@/components/copyright";
 import { FunFacts } from "@/components/fun-facts";
+import { LocalizedPhrase } from "@/components/localized-phrase/localized-phrase";
 import { GlyphScene } from "@/components/gl/ascii-glyph";
 import { MintFieldScene } from "@/components/gl/mint-field/mint-field-scene";
 import clsx from "clsx";
@@ -59,7 +60,7 @@ export const Footer = () => {
         <div className={"flex flex-row gap-4 pt-4 justify-between text-xs text-foreground/50"}>
           <p><Copyright /></p>
           <span className={"decorator not-md:hidden"}>+</span>
-          <p className={"text-center not-sm:hidden"}>Made in Wrocław</p>
+          <p className={"text-center not-sm:hidden"}><LocalizedPhrase phrase={"thanks"} /></p>
           <span className={"decorator not-md:hidden"}>+</span>
           <p className={"text-end not-sm:hidden"}>Curiosity for better tomorrow</p>
         </div>

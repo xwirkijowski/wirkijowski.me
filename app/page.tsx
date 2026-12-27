@@ -9,6 +9,7 @@ import { getBooks } from "@/lib/books";
 import { getProjects } from "@/lib/projects";
 import { WorkLife } from "@/app/_components/work-life";
 import { Age } from "@/app/_components/age";
+import { LocalizedPhrase } from "@/components/localized-phrase/localized-phrase";
 
 export const metadata: Metadata = {
   title: "Sebastian Wirkijowski - Software Engineer",
@@ -37,7 +38,7 @@ export default async function Home() {
               </svg>
             </div>
             <div className={"flex flex-col flex-1 p-8 gap-2"}>
-              <p>Hello there,</p>
+              <p><LocalizedPhrase />,</p>
               <p>I'm Sebastian, a <span className={"tabular-nums"}><Age /></span> y/o developer from Poland.</p>
               <p>My first contact with coding was in 2013, when I started tinkering with HTML, CSS and simple JavaScript. In my teens I've built websites, own apps and grew my little gaming news website.</p>
               <p>Now I'm a generalist who loves solving problems through code, architecture and design. The only thing that drives me is curiosity.</p>
