@@ -55,6 +55,11 @@ body {
     cursor: pointer;
   }
 
+  button,
+  [role="button"] {
+    @apply select-none;
+  }
+
   [aria-disabled="true"],
   button:disabled {
     cursor: not-allowed;
