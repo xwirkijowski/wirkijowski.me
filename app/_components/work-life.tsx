@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/button";
 import { SectionTag } from "@/components/section-tag";
+import { TechnologyIcon } from "@/components/technology-icon";
 import { EXPERIENCE, type Experience } from "@/data/experience";
 import { useHydrated } from "@/lib/use-hydrated";
 import clsx from "clsx";
@@ -126,8 +127,7 @@ export function WorkLife () {
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [hover, setHover] = useState<{ id: number, source: "chart" | "table" } | null>(null);
   const chartHovered = hover?.source === "chart" ? hover.id : null;
-  const hoveredOrg = hover ? DATA.find((e) => e.id === hover.id)?.org : undefined;
-  const isCompanyDimmed = (org: string) => hoveredOrg !== undefined && org !== hoveredOrg;
+  const [openId, setOpenId] = useState<number | null>(null);
 
 
   return (
@@ -137,9 +137,9 @@ export function WorkLife () {
       <div className={"flex flex-col md:grid md:grid-cols-[minmax(10rem,2fr)_minmax(0,3fr)_minmax(0,2.5fr)_auto]"}>
         {GROUPS.slice(0, visible).map((group) => (
           <div className={"flex flex-col border-b md:grid md:grid-cols-subgrid md:col-span-full"} key={group.org}>
-            <div className={clsx("flex flex-col justify-center py-3 md:col-start-1 md:row-start-1 md:border-r md:pr-4 transition-colors duration-100", group.roles.length > 1 ? "border-b" : "not-md:border-b", isCompanyDimmed(group.org) && "text-foreground/30")}>
+            <div className={clsx("flex flex-col py-3 md:col-start-1 md:row-start-1 md:border-r md:pr-4", group.roles.length > 1 ? "border-b" : "not-md:border-b")}>
               <span className={"font-medium"}>{group.org}</span>
-              {group.parent && <span className={"text-xs opacity-50"}>{group.parent}</span>}
+              {/*{group.parent && <span className={"text-xs opacity-50"}>{group.parent}</span>}*/}
             </div>
             {group.roles.length > 1 && (
               <div aria-hidden className={"relative not-md:hidden md:col-start-1 md:border-r"} style={{ gridRow: `2 / span ${group.roles.length - 1}` }}>
@@ -148,23 +148,48 @@ export function WorkLife () {
                 </svg>
               </div>
             )}
-            {group.roles.map((e) => (
-              <div
-                key={e.id}
-                data-sfx-hover
-                onPointerEnter={() => setHover({ id: e.id, source: "table" })}
-                onPointerLeave={() => setHover(null)}
-                className={clsx(
-                  "group flex flex-wrap gap-x-4 gap-y-1 items-center py-3 not-last:border-b md:grid md:grid-cols-subgrid md:col-start-2 md:col-span-3 md:pl-4 hover:bg-foreground hover:text-background transition-colors duration-50",
-                  chartHovered === e.id && "bg-foreground text-background",
-                  isCompanyDimmed(e.org) && "text-foreground/30",
-                )}
-              >
-                <span className={clsx("opacity-50 group-hover:opacity-100", chartHovered === e.id && "opacity-100")}>{e.role}</span>
-                <span className={"md:text-right"}>{e.highlight}</span>
-                <span className={clsx("text-sm opacity-50 tabular-nums md:text-right group-hover:opacity-100", chartHovered === e.id && "opacity-100")}>{e.start} - {e.end || "present"}</span>
-              </div>
-            ))}
+            {group.roles.map((e) => {
+              const expandable = Boolean(e.description || e.technologies?.length);
+              const open = openId === e.id;
+              const Row = expandable ? "button" : "div";
+
+              return (
+                <div key={e.id} className={"flex flex-col not-last:border-b md:grid md:grid-cols-subgrid md:grid-rows-[1fr_auto] md:col-start-2 md:col-span-3"}>
+                  <Row
+                    {...(expandable && { type: "button", "aria-expanded": open, onClick: () => setOpenId(open ? null : e.id) })}
+                    data-sfx-hover
+                    data-sfx-click={expandable || undefined}
+                    onPointerEnter={() => setHover({ id: e.id, source: "table" })}
+                    onPointerLeave={() => setHover(null)}
+                    className={clsx(
+                      "group flex flex-wrap gap-x-4 gap-y-1 items-center py-3 text-left md:grid md:grid-cols-subgrid md:col-span-full md:pl-4 hover:bg-foreground hover:text-background transition-colors duration-50",
+                      chartHovered === e.id && "bg-foreground text-background",
+                    )}
+                  >
+                    <span className={clsx("opacity-50 group-hover:opacity-100", chartHovered === e.id && "opacity-100")}>
+                      {e.role}
+                      {expandable && <span aria-hidden className={"ml-2"}>{open ? "−" : "+"}</span>}
+                    </span>
+                    <span className={"md:text-right"}>{e.highlight}</span>
+                    <span className={clsx("text-sm opacity-50 tabular-nums md:text-right group-hover:opacity-100", chartHovered === e.id && "opacity-100")}>{e.start} - {e.end || "present"}</span>
+                  </Row>
+                  {expandable && (
+                    <div className={clsx("grid transition-[grid-template-rows,visibility] duration-100 motion-reduce:transition-none md:col-span-full", open ? "grid-rows-[1fr]" : "grid-rows-[0fr] invisible")}>
+                      <div className={"min-h-0 overflow-y-clip"}>
+                        <div className={"flex flex-col gap-3 py-3 md:pl-4"}>
+                          {e.description && <p className={"text-sm"}>{e.description}</p>}
+                          {!!e.technologies?.length && (
+                            <ul className={"flex flex-wrap gap-3"}>
+                              {e.technologies.map((id) => <TechnologyIcon key={id} id={id} />)}
+                            </ul>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         ))}
       </div>
