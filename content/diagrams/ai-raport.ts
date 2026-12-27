@@ -22,7 +22,7 @@ export const AI_RAPORT: Diagram = {
     box("anthropic", 1000, 255, "Anthropic Platform"),
     box("index-module", 400, 255, "Index module"),
     box("research-module", 570, 255, "Research module"),
-    box("clickhouse", 400, 345, "ClickHouse"),
+    box("clickhouse", 400, 345, "ClickHouse", "clickhouse"),
     box("db", 230, 240, "Postgres + pgvector", "postgres"),
     box("kv", 230, 295, "Redis (jobs)", "redis"),
     box("cache", 230, 345, "Redis (read cache)", "redis"),

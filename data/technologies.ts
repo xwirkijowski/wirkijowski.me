@@ -17,6 +17,7 @@ export const TECHNOLOGIES = {
   postgres: "PostgreSQL",
   mongodb: "MongoDB",
   qdrant: "Qdrant",
+  clickhouse: "ClickHouse",
   mariadb: "MariaDB",
   mysql: "MySQL",
   figma: "Figma",
