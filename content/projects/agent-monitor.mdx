@@ -12,15 +12,16 @@ export const metadata = {
   technologies: ["typescript", "nodejs", "react", "fastify", "postgres", "redis", "rabbitmq", "auth0", "stripe", "cloudflare", "gcp", "wordpress", "prestashop", "grafana", "nginx", "docker"],
   links: ["https://agentmonitor.io", "https://www.producthunt.com/products/agent-monitor-track-ai-traffic", "https://github.com/agent-monitor"],
   image: "/projects/agent-monitor/overview.png",
+  highlights: [
+    { value: "3.5 weeks", label: "Idea to production" },
+    { value: "100M+", label: "Events per month" },
+    { value: "Up to ~2.2K/s", label: "Events per instance" },
+  ],
   hasPage: true,
   index: true,
 };
 
-<Highlights items={[
-  { value: "3.5 weeks", label: "Idea to production" },
-  { value: "100M+", label: "Events per month" },
-  { value: "Up to ~2.2K/s", label: "Events per instance" },
-]} />
+<Highlights items={metadata.highlights} />
 
 ## About this product
 
@@ -79,6 +80,8 @@ Agent Monitor shows which bots and AI services visit a website, what they read, 
 - Designed URL Inspector, ChatGPT Citations, Data Explorer, Conversion features and delegated implementation
 - Designed the ingestion service and led its separation from the monolith
 - Implemented standalone OAuth (independent of Auth0) and MCP server
+- Brought servers into a shared Ansible-managed inventory to keep configuration and updates consistent
+- Defined Grafana dashboards and alerts for outages, instance restarts and container memory, and tracked event ingestion rate and P50/P90/P99 latency
 - Took part in sales, personally closed 2 enterprise clients
 
 More to be added...
