@@ -6,21 +6,25 @@ import type { Metadata } from "next";
 import { Products } from "@/app/_components/products";
 import { Hero } from "@/app/_components/hero";
 import { getBooks } from "@/lib/books";
+import { getProjects } from "@/lib/projects";
 import { WorkLife } from "@/app/_components/work-life";
 
 export const metadata: Metadata = {
-  title: "Sebastian Wirkijowski - Software Engineer"
+  title: "Sebastian Wirkijowski - Software Engineer",
+  robots: { index: true },
 }
+
+const HOME_PRODUCTS = ["agent-monitor", "yosa", "ai-raport", "hyperbny-os"];
 
 export default async function Home() {
   const books = await getBooks();
+  const products = await getProjects("product");
 
   return (
     <>
       <SectionWidget />
       <Hero />
       <HawkmothScene />
-
       <main className={"pt-12 pb-4 px-4 mt-[23px]"}>
         <div className={"flex gap-4 flex-col max-w-6xl mx-auto [counter-reset:section]"}>
           <SectionTag label={"Short introduction"} />
@@ -34,9 +38,7 @@ export default async function Home() {
               <p></p>
             </div>
           </div>
-          <Products />
-          <SectionTag label={"Personal projects"} />
-          <SectionTag label={"My tech stack"} />
+          <Products products={HOME_PRODUCTS.flatMap((slug) => products.filter((product) => product.slug === slug))} />
           <WorkLife />
           <SectionTag label={"Interests"} />
           <SectionTag label={"My Spotify playlist"} />
