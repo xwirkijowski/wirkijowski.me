@@ -9,20 +9,23 @@ export const metadata = {
   title: "AI Raport",
   experience: 14,
   description: "Reports on how visible brands and domains are in AI answers.",
-  technologies: ["typescript", "nextjs", "fastify", "postgres", "redis", "rabbitmq", "betterauth", "stripe", "resend", "posthog", "grafana", "nginx", "docker"],
+  technologies: ["typescript", "nextjs", "fastify", "postgres", "clickhouse", "redis", "rabbitmq", "betterauth", "stripe", "resend", "posthog", "grafana", "nginx", "docker"],
   links: ["https://airaport.pl"],
   image: "/projects/ai-raport/home.png",
+  highlights: [
+    { value: "1.2M+", label: "Monthly response scrapes" },
+    { value: "2.3M+", label: "Tracked entities" },
+  ],
   hasPage: true,
 };
 
-<Highlights items={[
-  { value: "1.2M+", label: "Monthly response scrapes" },
-]} />
+<Highlights items={metadata.highlights} />
 
 ## About this product
 
 AI Raport shows whether ChatGPT recommends a brand or website, where it ranks, and which sources the answers rely on.
 
+- Tracks 980K+ products, 700K+ domains, 460K+ companies and 130K+ brands mentioned in AI answers
 - Brand and product rankings by category
 - Brand reports with positions, most recommended products and prompts
 - Domain reports with visibility comparison and share of voice
@@ -56,4 +59,11 @@ AI Raport shows whether ChatGPT recommends a brand or website, where it ranks, a
     { src: "/projects/ai-raport/mcp-credits.png", alt: "MCP credits" },
   ]} />
 
-More to be added...
+## My role
+
+- Designed the research pipeline that collects 1.2M+ AI answers a month and extracts, classifies and indexes 2.2M+ brands, companies, products and domains
+- Selected ClickHouse for analytics alongside PostgreSQL with pgvector
+- Defined the core metrics: position, share of voice and month-over-month change
+- Designed the MCP server with credit-based usage, giving AI assistants access to the same data
+- Shaped the freemium model, with deeper rankings and answer sources behind a subscription
+- Led the engineering team from concept to launch and contributed hands-on to the core logic
