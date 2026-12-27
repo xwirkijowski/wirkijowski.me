@@ -15,7 +15,7 @@ export const metadata = {
   highlights: [
     { value: "2.5K+", label: "Users" },
     { value: "17K+", label: "Published articles" },
-    { value: "Avg. 4 mins", label: "Generation time" },
+    { value: "Up to 4 mins", label: "Generation time" },
   ],
   hasPage: true,
   index: true,
@@ -64,32 +64,39 @@ YOSA helps content teams go from a topic to a finished article. It researches th
   { src: "/projects/yosa/organization-billing.png", alt: "Billing and invoice details" },
 ]} />
 
+## My work
+
+When I joined, YOSA was a prototype preparing for its closed beta.
+
 ### Highlights
 
 - Took over product ownership and was promoted to Principal Engineer within 6 months
-- Planned the migration from the OpenAI Responses API to the Agents SDK, cutting AI cost per task by 83% at the same volume
-- Architected a RAG system serving 16M+ vectors across 1.5K+ projects
+- Sole owner of the interpretation step, which decides what the content pipeline produces and how
+- Cut AI cost per task by 83% at the same volume by planning the move to the Agents SDK
+- Architected a RAG system now holding 16M+ vectors across 650+ projects
 
 ### AI and content pipeline
 
-- Designed the multi-agent pipeline (interpretation, research, outline, draft, evaluation and refinement) and wrote its system prompts; articles average under 4 minutes
-- Designed the Knowledge Base: website, document and video ingestion, semantic retrieval and LLM reranking
-- Directed the later move to the Vercel AI SDK
+- Led the design of the multi-agent content pipeline (interpretation, research, outline, draft, evaluation and refinement loop) and owned its technical decisions, with engineers implementing it; articles average under 4 minutes
+- Designed and built the interpretation step, a planning layer at the start of the pipeline that turns a user's prompt into structured intent and decides which steps run; previously, raw prompts went straight into research and outlining
+  - Selects the content type (blog post, article, category page or long-form), extracts and expands keywords, detects local SEO intent, and sets research time frames (e.g. "Hot deals for summer 2026")
+  - Evaluated against a labelled set of inputs and expected outputs, scored automatically with a decision model (Jev) after each prompt change
+- Took direct ownership of the system prompts after quality regressions, restoring output quality
+- Designed the Knowledge Base ingestion and retrieval flow: websites, documents and video transcripts, chunking, embeddings, semantic retrieval and LLM reranking
+- Planned the migration from the OpenAI Responses API to the Agents SDK, and later directed the move to the Vercel AI SDK
 
 ### Platform and reliability
 
+- Replaced ELK with Grafana and OpenTelemetry across all services, with alerts for outages, restarts and container memory, and P50/P90/P99 tracking for LLM responses and each generation type
 - Built the job scheduler and RabbitMQ client, with retries, dead-letter exchanges and confirm channels
 - Added circuit breakers with exponential backoff to internal and external service clients
-- Introduced Ansible and a standardized inventory across our shared fleet of 15+ servers, keeping configuration and updates consistent
-- Defined Grafana dashboards and alerts for outages, instance restarts and container memory, and tracked P50/P90/P99 for LLM response times and for content generation, topic research and brand voice generation
-- Replaced ELK with Grafana and OpenTelemetry instrumentation across all services
-- Strengthened network, database and server access controls
-- Led the migration from CommonJS to modern TypeScript
+- Introduced Ansible and a standardized inventory across a shared fleet of 15+ servers, keeping configuration and updates consistent
+- Closed unused ports, blocked external database access and limited server logins to SSH keys
+- Led the backend migration from CommonJS to TypeScript with ESM
 
 ### Product and frontend
 
 - Led the frontend rebuild from a React SPA to Next.js, and replaced React Suite with Radix, shadcn/ui and Tailwind CSS, to cut recurring bugs
-- Fixed ~70 known bugs in the first week after taking over
 - Designed multi-tenant organizations with roles, invites and usage limits
 - Designed abuse protection: domain verification, rate limits and free-trial abuse prevention
 - Led the Stripe billing implementation, reusing a specification I wrote for [Agent Monitor](/project/agent-monitor)
@@ -97,7 +104,6 @@ YOSA helps content teams go from a topic to a finished article. It researches th
 
 ### Leadership
 
-- Assigned system ownership across the engineering team
-- Documented engineering values, policies, deployment processes and the service landscape
-
-More to be added...
+- Took over a product with ~70 known bugs and cleared them in the first week
+- Assigned system ownership across a team of 5 engineers
+- Documented engineering values, policies, deployment processes and the service landscape.
