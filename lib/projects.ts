@@ -18,6 +18,7 @@ type TProjectMetadata = {
   links?: string[]
   image?: string
   year?: number
+  highlights?: { value: string, label: string }[]
   hasPage?: boolean
   index?: boolean
   related?: string[]
