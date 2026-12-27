@@ -17,11 +17,12 @@ My personal site with my work history, tech stack and the things I have built.
 
 - Project pages written in MDX, with architecture diagrams and screenshot galleries
 - A 3D hawkmoth rendered with Three.js
-- A bookshelf of books
 - Light and dark themes, with interface sounds
 
 ## Architecture
 
 <FlowDiagram diagram={WIRKIJOWSKI_ME} label="Deployment pipeline: GitHub triggers Google Cloud Build, which builds a standalone Next.js Docker image, pushes it to Artifact Registry and deploys it to Cloud Run, which serves visitors on the wirkijowski.me domain" />
 
-More to be added...
+## Little details
+- A bookshelf with every book measured by hand, plus controls for scale and sorting
+- Greetings and a thank-you message that rotate through your browser's preferred languages, read from the `Accept-Language` header
