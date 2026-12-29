@@ -23,7 +23,7 @@ HyperBNY OS is a platform that keeps an artist's business in one place.
 
 ## Architecture
 
-<FlowDiagram diagram={HYPERBNY_OS} label="HyperBNY OS architecture: a Next.js frontend and a platform running on Google Cloud Platform, where the frontend talks to a Fastify core API and a separate identity service built with Better Auth, each with its own database in Neon; both send email through Resend; the identity service offers social login with Google, Discord and Facebook" />
+<FlowDiagram diagram={HYPERBNY_OS} label="HyperBNY OS architecture: a Next.js frontend and a platform running on Google Cloud Platform, where the frontend talks to a Fastify core API and a separate identity service built with Better Auth, each with its own database in Neon; only those two services can reach an internal notifications service, which sends email through Resend; the identity service offers social login with Google, Discord and Facebook" />
 
 ## Motivation
 
